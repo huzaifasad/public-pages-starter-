@@ -1,19 +1,8 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  // Set per page, never in the layout, so other pages cannot inherit it.
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image" },
-};
+export const metadata = pageMetadata("/");
 
 const modules = [
   {
@@ -65,62 +54,10 @@ const questions = [
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${site.url}/#organization`,
-      name: site.name,
-      url: site.url,
-      logo: `${site.url}/skoolora-logo.png`,
-      description: site.description,
-      email: site.email,
-      telephone: site.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: site.area,
-        addressLocality: site.city,
-        addressCountry: "PK",
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${site.url}/#website`,
-      name: site.name,
-      url: site.url,
-      inLanguage: "en",
-      publisher: { "@id": `${site.url}/#organization` },
-    },
-  ],
-};
-
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <header className="border-b border-zinc-200">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
-          <p className="text-lg font-bold tracking-wide">{site.name}</p>
-          <nav aria-label="Main" className="flex gap-2 text-sm font-medium">
-            <a className="px-2 py-3 hover:underline" href="#features">
-              Features
-            </a>
-            <a className="px-2 py-3 hover:underline" href="#questions">
-              Questions
-            </a>
-            <a className="px-2 py-3 hover:underline" href="#contact">
-              Contact
-            </a>
-          </nav>
-        </div>
-      </header>
-
+      <JsonLd data={homeJsonLd} />
       <main className="mx-auto w-full max-w-5xl flex-1 px-6">
         <section className="py-16 sm:py-24">
           <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
@@ -196,13 +133,6 @@ export default function Home() {
           </address>
         </section>
       </main>
-
-      <footer className="border-t border-zinc-200">
-        <p className="mx-auto w-full max-w-5xl px-6 py-8 text-sm text-zinc-700">
-          {site.name} is based in {site.city}, {site.country}. Official website:
-          www.skoolora.com
-        </p>
-      </footer>
     </>
   );
 }

@@ -1,0 +1,269 @@
+// Checks every registered page as search engines and AI crawlers receive it: raw HTML, no JavaScript.
+// npm run check:seo                             checks the local production build
+// npm run check:seo -- https://www.example.com  checks a deployed site
+import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { createServer } from "node:net";
+import { pages } from "../lib/pages.ts";
+import { site } from "../lib/site.ts";
+
+const agents = [
+  "Chrome/140",
+  "Googlebot/2.1",
+  "Google-InspectionTool/1.0",
+  "bingbot/2.0",
+  "OAI-SearchBot/1.4",
+  "ChatGPT-User/1.0",
+  "GPTBot/1.4",
+  "Claude-SearchBot",
+  "Claude-User",
+  "ClaudeBot/1.0",
+  "PerplexityBot/1.0",
+];
+
+// Values of the original starter. They must not survive in another brand's project.
+const starterText = ["skoolora", "9602985"];
+const starterFiles = {
+  "app/favicon.ico": "e2acc9c9f35d3ee0bac8448307efa784aa00add0535cc62a42caffc23969f291",
+  "app/icon.png": "2a94d64da6a8d14599582d92cfe2b8bd8caa1ddc68a1e8810a4e8c6edffba6fe",
+  "app/apple-icon.png": "25be9c6dd917719fda08caa8fb61cf8456d2f29af829a08c91e4ff6b34287464",
+  "public/logo.png": "2ed47853e192f4d65c7c7938e31e1de6ad438e0d98834283e14a7f2cc32379c5",
+};
+
+const problems = [];
+const fail = (where, what) => problems.push(`${where}: ${what}`);
+const decode = (s = "") =>
+  s
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+const textOf = (html = "") => decode(html.replace(/<!--.*?-->|<[^>]+>/gs, "")).trim();
+const attr = (tag, name) => decode(tag?.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]);
+const tagWith = (html, tag, name, value) =>
+  (html.match(new RegExp(`<${tag}\\s[^>]*>`, "g")) ?? []).filter(
+    (t) => attr(t, name) === value,
+  );
+const hasPhrase = (text, phrase) => {
+  const lower = text.toLowerCase();
+  return phrase.toLowerCase().split(/\s+/).every((word) => lower.includes(word));
+};
+const urlOf = (path) => (path === "/" ? site.url : site.url + path);
+
+const liveBase = process.argv[2]?.replace(/\/$/, "");
+let base = liveBase;
+let server;
+
+const get = (path, agent, redirect = "manual") =>
+  fetch(base + path, {
+    redirect,
+    headers: { "user-agent": `Mozilla/5.0 (compatible; ${agent})` },
+  });
+
+async function startServer() {
+  if (!existsSync(".next/BUILD_ID")) throw new Error("Run npm run build first.");
+  const port = await new Promise((resolve) => {
+    const probe = createServer().listen(0, () => {
+      const { port } = probe.address();
+      probe.close(() => resolve(port));
+    });
+  });
+  base = `http://localhost:${port}`;
+  server = spawn(
+    process.execPath,
+    ["node_modules/next/dist/bin/next", "start", "-p", String(port)],
+    { stdio: "ignore" },
+  );
+  for (let i = 0; i < 120; i++) {
+    try {
+      await fetch(base);
+      return;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+  }
+  throw new Error("The production server did not start.");
+}
+
+/** Checks one page for one crawler and returns its HTML. */
+async function checkPage(page, agent) {
+  const where = `${page.path} as ${agent}`;
+  const response = await get(page.path, agent);
+  const html = await response.text();
+  if (response.status !== 200) {
+    fail(where, `status ${response.status}, expected 200`);
+    return html;
+  }
+  const head = html.slice(0, html.indexOf("</head>"));
+  const visible = html.replace(/<script[\s\S]*?<\/script>/g, "");
+
+  const titles = head.match(/<title>.*?<\/title>/gs) ?? [];
+  if (titles.length !== 1) fail(where, `${titles.length} titles in head, expected 1`);
+  else {
+    const title = textOf(titles[0]);
+    if (title !== `${page.title} | ${site.name}`) fail(where, `title is "${title}"`);
+    if (!hasPhrase(title, page.phrase)) fail(where, "title lacks the phrase words");
+  }
+
+  const descriptions = tagWith(head, "meta", "name", "description");
+  if (descriptions.length !== 1 || attr(descriptions[0], "content") !== page.description)
+    fail(where, "description missing from head, repeated or different from lib/pages.ts");
+
+  const canonicals = tagWith(head, "link", "rel", "canonical");
+  const canonical = attr(canonicals[0], "href").replace(/\/$/, "");
+  if (canonicals.length !== 1 || canonical !== urlOf(page.path))
+    fail(where, `canonical is "${canonical}", expected "${urlOf(page.path)}"`);
+
+  const h1s = visible.match(/<h1[\s>].*?<\/h1>/gs) ?? [];
+  if (h1s.length !== 1) fail(where, `${h1s.length} h1 headings, expected 1`);
+  else if (!hasPhrase(textOf(h1s[0]), page.phrase)) fail(where, "h1 lacks the phrase words");
+
+  if (/<div hidden id="S:/.test(html)) fail(where, "content is sent hidden (rule H3)");
+  if (/noindex/i.test(head) || /noindex/i.test(response.headers.get("x-robots-tag") ?? ""))
+    fail(where, "page is noindex");
+  if (tagWith(head, "meta", "name", "keywords").length) fail(where, "keywords meta tag (rule B4)");
+  if (!new RegExp(`<html[^>]*\\slang="${site.lang}"`).test(html)) fail(where, "wrong html lang");
+  if (/\bTODO\b/.test(head + visible)) fail(where, "TODO text is still on the page");
+  for (const img of visible.match(/<img\s[^>]*>/g) ?? [])
+    if (!/\salt=/.test(img)) fail(where, `image without alt: ${img.slice(0, 80)}`);
+
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (!blocks.length) fail(where, "no JSON-LD");
+  for (const [, json] of blocks) {
+    try {
+      JSON.parse(json);
+    } catch {
+      fail(where, "JSON-LD does not parse");
+    }
+  }
+  return html;
+}
+
+try {
+  if (!liveBase) await startServer();
+
+  // Registry
+  for (const key of ["path", "title", "description", "phrase"]) {
+    const seen = new Set();
+    for (const page of pages) {
+      const value = page[key].toLowerCase();
+      if (seen.has(value)) fail(page.path, `same ${key} as another page`);
+      seen.add(value);
+    }
+  }
+  const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+  for (const page of pages)
+    for (const date of [page.updated, page.article?.published].filter((d) => d !== undefined))
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || date > tomorrow)
+        fail(page.path, `date "${date}" is invalid or in the future`);
+
+  // Pages, for every crawler
+  const htmlByPath = new Map();
+  await Promise.all(
+    pages.map(async (page) => {
+      const results = await Promise.all(agents.map((agent) => checkPage(page, agent)));
+      htmlByPath.set(page.path, results[0]);
+    }),
+  );
+
+  // Links: every internal target works, and every page is reachable from the home page
+  const linksOf = (html) =>
+    (html.match(/<a\s[^>]*>/g) ?? [])
+      .map((a) => attr(a, "href"))
+      .filter(Boolean)
+      .map((href) => new URL(href, `${site.url}/`))
+      .filter((url) => url.origin === new URL(site.url).origin);
+  const reached = new Set(["/"]);
+  for (const path of reached)
+    for (const link of linksOf(htmlByPath.get(path) ?? "")) reached.add(link.pathname);
+  for (const page of pages)
+    if (!reached.has(page.path)) fail(page.path, "not reachable by links from the home page");
+  await Promise.all(
+    [...reached].map(async (path) => {
+      const { status } = await get(path, agents[0]);
+      if (status !== 200) fail(path, `linked, but returns ${status}`);
+    }),
+  );
+  for (const [path, html] of htmlByPath)
+    for (const link of linksOf(html)) {
+      const target = htmlByPath.get(link.pathname);
+      if (link.hash && target && !target.includes(` id="${decodeURIComponent(link.hash.slice(1))}"`))
+        fail(path, `link to ${link.pathname}${link.hash} has no matching section`);
+    }
+
+  // Unknown addresses
+  await Promise.all(
+    agents.map(async (agent) => {
+      const { status } = await get("/this-page-does-not-exist", agent);
+      if (status !== 404) fail(`unknown address as ${agent}`, `status ${status}, expected 404`);
+    }),
+  );
+
+  // robots.txt and sitemap
+  const robots = await (await get("/robots.txt", agents[0])).text();
+  if (/^disallow:\s*\/\s*$/im.test(robots)) fail("robots.txt", "blocks a whole crawler group");
+  if (!robots.includes(`Sitemap: ${site.url}/sitemap.xml`)) fail("robots.txt", "no sitemap line");
+  const sitemap = await (await get("/sitemap.xml", agents[0])).text();
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)]
+    .map((m) => decode(m[1]).replace(/\/$/, ""))
+    .sort();
+  if (listed.join() !== pages.map((p) => urlOf(p.path)).sort().join())
+    fail("sitemap.xml", "does not match lib/pages.ts");
+
+  // Images named in metadata and JSON-LD
+  const assets = new Set([site.logo]);
+  for (const [path, html] of htmlByPath) {
+    const image = attr(tagWith(html, "meta", "property", "og:image")[0], "content");
+    if (image) {
+      const { pathname, search } = new URL(image);
+      assets.add(pathname + search);
+    } else fail(path, "no social image");
+  }
+  if (pages.some((p) => p.article)) assets.add("/opengraph-image");
+  await Promise.all(
+    [...assets].map(async (path) => {
+      const response = await get(path, agents[0]);
+      if (response.status !== 200 || !response.headers.get("content-type")?.startsWith("image/"))
+        fail(path, `not a working image (status ${response.status})`);
+    }),
+  );
+
+  // Starter values left in another brand's project
+  if (site.name !== "Skoolora") {
+    for (const [path, html] of htmlByPath)
+      for (const text of starterText)
+        if (html.toLowerCase().includes(text)) fail(path, `still contains "${text}"`);
+    for (const [file, hash] of Object.entries(starterFiles))
+      if (
+        existsSync(file) &&
+        createHash("sha256").update(readFileSync(file)).digest("hex") === hash
+      )
+        fail(file, "is still the Skoolora image");
+  }
+
+  // Deployed site only: the other host must redirect permanently
+  if (liveBase) {
+    const url = new URL(site.url);
+    const other = url.host.startsWith("www.") ? url.host.slice(4) : `www.${url.host}`;
+    try {
+      const response = await fetch(`https://${other}/`, { redirect: "manual" });
+      const target = response.headers.get("location") ?? "";
+      if (![301, 308].includes(response.status) || !target.startsWith(site.url))
+        fail(other, `returns ${response.status} "${target}", expected 301 or 308 to ${site.url}`);
+    } catch {
+      fail(other, `cannot be reached; it should redirect to ${site.url}`);
+    }
+  }
+
+  if (problems.length) {
+    console.error(`SEO check failed with ${problems.length} problem(s):`);
+    for (const problem of problems) console.error(`  - ${problem}`);
+    process.exitCode = 1;
+  } else {
+    console.log(`SEO check passed: ${pages.length} page(s), ${agents.length} crawler names, ${base}`);
+  }
+} finally {
+  server?.kill();
+}

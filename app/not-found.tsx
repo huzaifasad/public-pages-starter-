@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -11,7 +12,7 @@ export default function NotFound() {
         This page does not exist or has moved.
       </p>
       <Link className="mt-6 inline-block py-2 underline" href="/">
-        Go to the Skoolora home page
+        Go to the {site.name} home page
       </Link>
     </main>
   );
