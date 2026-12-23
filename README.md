@@ -1,14 +1,19 @@
 # Public pages starter
 
-A Next.js starter for public websites, with SEO, AEO (direct answers) and GEO (AI answers) built in. The rules are the same for every brand; only the content changes.
+A Next.js starter for public websites, with SEO, AEO (direct answers), GEO (AI answers) and design laws built in. The rules are the same for every brand; only the content changes.
 
 It makes a site easy to find, read and cite. It cannot promise rankings, traffic or mentions by chatbots.
+
+**To brief an AI agent, say: "Read START_HERE.md and every file it lists."**
 
 ## Files that matter
 
 | File | Purpose |
 |---|---|
-| `AGENTS.md` | Read automatically by many AI coding tools; points them to the rules |
+| `START_HERE.md` | The message to give an agent, and the reading order |
+| `DESIGN.md` | Design laws: originality, perception, HCI heuristics, honest persuasion. No tokens |
+| `DESIGN_CONCEPT.md` | Each project's own idea and tokens, filled in per project |
+| `AGENTS.md`, `CLAUDE.md` | Read automatically by many AI coding tools; points them to the rules |
 | `AGENT_RULES.md` | How to work: priorities, truth, rendering, checks |
 | `SEO_AEO_GEO.md` | The sourced rulebook and the list of search and AI bots |
 | `KEYWORDS.md` | Keyword research steps, which phrase belongs to which page, and the AI answer log |
@@ -51,13 +56,16 @@ The SEO, AEO, GEO, keyword and speed rules apply in both, even when your prompt 
 
 ## Start a new project
 
-1. Create a repository from this one (on GitHub, "Use this template" if it is marked as a template) and run `npm install`. Change `name` in `package.json`.
+1. Create a **new repository** for the project. Never build a project inside this one. With the GitHub command line:
+   `gh repo create <project> --private --template <owner>/public-pages-starter --clone`
+   or press "Use this template" on GitHub. Both need the starter to be marked as a template. If you downloaded a ZIP instead, unpack it into a new folder, run `git init` there and connect it to the new repository. Check with `git remote -v`, then run `npm install` and change `name` in `package.json`.
 2. Fill in `lib/site.ts` with true facts only.
 3. Replace `public/logo.png`, `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png`.
 4. Choose the search phrases in `KEYWORDS.md`, one main phrase per page.
-5. Update the home entry in `lib/pages.ts` and rewrite `app/page.tsx`. Delete any public key file (`public/<32 characters>.txt`) copied from another project.
-6. Add pages with `npm run new:page` and replace every TODO.
-7. Run `npm run verify`. Once `url` in `lib/site.ts` is real, it fails while any TODO, example value or starter image is left.
+5. Agree the design in `DESIGN_CONCEPT.md`: three original ideas, the owner picks one, then the tokens. Redesign every file marked STARTER LAYOUT.
+6. Update the home entry in `lib/pages.ts` and rewrite `app/page.tsx`. Delete any public key file (`public/<32 characters>.txt`) copied from another project.
+7. Add pages with `npm run new:page` and replace every TODO.
+8. Run `npm run verify`. Once `url` in `lib/site.ts` is real, it fails while any TODO, example value, starter image, starter layout or unfinished design concept is left, or if the project still points at the starter repository.
 
 ## When the site goes live
 

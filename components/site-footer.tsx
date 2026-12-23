@@ -1,3 +1,4 @@
+// STARTER LAYOUT: a plain wireframe, not a design. Redesign it under DESIGN.md, then delete this line.
 import Link from "next/link";
 import { pages } from "@/lib/pages";
 import { site } from "@/lib/site";

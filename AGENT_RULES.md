@@ -2,11 +2,11 @@
 
 **These rules are mandatory for every project built from this repository, whatever the brand.** Only the content changes from project to project. A rule can be skipped only when the owner says so for that project; record it in the report.
 
-Standing rules for anyone, human or AI, who works on this project. Read this file before every task, with the sections of `SEO_AEO_GEO.md` that apply. Rule IDs such as H3 refer to `SEO_AEO_GEO.md`.
+Standing rules for anyone, human or AI, who works on this project. Read this file before every task, with the sections of `SEO_AEO_GEO.md` and `DESIGN.md` that apply. Rule IDs such as H3 refer to `SEO_AEO_GEO.md`.
 
 ## 0. Working modes
 
-Every mode, plan, phase and prompt follows all the rules in this file and in `SEO_AEO_GEO.md`. A prompt that does not mention SEO, AEO, GEO, keywords, descriptions, rendering or Lighthouse still includes them.
+Every mode, plan, phase and prompt follows all the rules in this file, in `SEO_AEO_GEO.md` and in `DESIGN.md`. A prompt that does not mention SEO, AEO, GEO, design, keywords, descriptions, rendering, Lighthouse or Context7 still includes them.
 
 | Mode | When | What to do |
 |---|---|---|
@@ -16,7 +16,7 @@ Every mode, plan, phase and prompt follows all the rules in this file and in `SE
 | # | Rule |
 |---|---|
 | 0.1 | Mode 2 lasts until the owner ends it. |
-| 0.2 | In both modes, new pages, features and structure changes need a file in `plans/`, copied from `plans/TEMPLATE.md`, with every section A to Q answered. For a small fix, name the affected sections in the report instead. |
+| 0.2 | In both modes, new pages, features and structure changes need a file in `plans/`, copied from `plans/TEMPLATE.md`, with every section of `SEO_AEO_GEO.md` (A to Q) and `DESIGN.md` (1 to 9) answered. For a small fix, name the affected sections in the report instead. |
 | 0.3 | In mode 2, put the owner's plan into that file without changing its scope. If it misses a rule area, apply the rule within the scope and say so. If it breaks a rule, report it before building that part. |
 | 0.4 | A phase is finished only when `npm run verify` passes, Lighthouse has been run on the changed pages, and the report is written. |
 
@@ -24,7 +24,7 @@ Every mode, plan, phase and prompt follows all the rules in this file and in `SE
 
 | # | Rule |
 |---|---|
-| 1.1 | SEO, AEO and GEO come first. If a design or code choice conflicts with them, they win. |
+| 1.1 | SEO, AEO, GEO and design are all mandatory. `SEO_AEO_GEO.md` and `DESIGN.md` have equal weight. If they clash, find another idea that keeps both; if none exists, ask the owner. |
 | 1.2 | Policy and truth come before any ranking tactic. Never break a Google or Bing policy to gain visibility. |
 | 1.3 | Speed is part of SEO. Choose the option that sends less JavaScript when both options give the same content. |
 | 1.4 | Write for people. Use the words they search for, naturally (section B). |
@@ -42,6 +42,7 @@ Every mode, plan, phase and prompt follows all the rules in this file and in `SE
 | 2.6 | If official sources conflict, record the conflict and tell the owner. |
 | 2.7 | If a rule in `SEO_AEO_GEO.md` is marked "changing" or "uncertain", check its source again before relying on it. |
 | 2.8 | Before planning a page, do the keyword research in `KEYWORDS.md` with web search, and look at the pages that already rank. |
+| 2.9 | Never use a template, theme or another site as the design, and never research template sites for one. Bring original ideas (section 1 of `DESIGN.md`). |
 
 ## 3. Truth
 
@@ -125,3 +126,13 @@ Use tables. Each report includes:
 | Sources | Link and date checked for each decision |
 | Open points | Conflicts, unverified facts, NOT FOUND items, questions for the owner |
 | Commit | Hash and message |
+
+## 9. One project, one repository
+
+| # | Rule |
+|---|---|
+| 9.1 | The starter repository holds only the starter. Never put a project's brand, content or design in it. |
+| 9.2 | Every project gets its own new repository, made from the starter. Never a branch of the starter. |
+| 9.3 | Before the first change in a project, run `git remote -v`. If it points at the starter, stop and ask the owner to create or name the project's repository. |
+| 9.4 | Creating a GitHub repository, pushing and deploying each need the owner's word. |
+| 9.5 | If a project teaches us a better general rule, propose it to the owner for the starter. Do not copy project content back. |

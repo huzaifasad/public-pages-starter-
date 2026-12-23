@@ -1,3 +1,4 @@
+// STARTER LAYOUT: a plain wireframe, not a design. Redesign it under DESIGN.md, then delete this line.
 import { JsonLd } from "@/components/json-ld";
 import { homeJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";

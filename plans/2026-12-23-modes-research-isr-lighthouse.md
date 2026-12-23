@@ -37,6 +37,22 @@
 | P. Next.js specifics | Content awaited outside `<Suspense>`; `cacheLife` of a day |
 | Q. Measurement | Search Console and Bing grounding queries feed back into `KEYWORDS.md` |
 
+## Design coverage
+
+One row per section of `DESIGN.md`, answered in the same way.
+
+| Section | What this plan does about it |
+|---|---|
+| 1. Original, never a template | Not affected: no visible page changed |
+| 2. Creative in the idea, familiar in the use | Not affected: no visible page changed |
+| 3. How people see and decide | Not affected: no visible page changed |
+| 4. Usability heuristics (HCI) | Not affected: no visible page changed |
+| 5. Persuasion | Not affected: no visible page changed |
+| 6. Trust | Not affected: no visible page changed |
+| 7. Accessible to everyone | Not affected: no visible page changed |
+| 8. Design serves search and AI answers | Not affected: no visible page changed |
+| 9. Method and proof | Not affected: no visible page changed |
+
 ## Phases
 
 | Phase | Work | Done when |

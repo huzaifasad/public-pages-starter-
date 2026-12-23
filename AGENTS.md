@@ -1,14 +1,16 @@
 # Read this before every task
 
-This is the starter for the public pages of every project. SEO, AEO and GEO come first, and the rules are mandatory whatever the brand.
+New session or new project: read `START_HERE.md` and every file it lists first.
+
+This is the starter for the public pages of every project. SEO, AEO, GEO and original, persuasive design are equally required, and the rules are mandatory whatever the brand.
 
 1. Read `AGENT_RULES.md` in full. It is mandatory. Section 0 has two modes: normally, plan first and then build. If the owner says "you are the coder agent", confirm and wait for their prompt, phase or plan. The same rules apply in both.
-2. Read the sections of `SEO_AEO_GEO.md` that apply to the task, and always "Never do".
+2. Read the sections of `SEO_AEO_GEO.md` that apply to the task, and always "Never do". For anything visible, read `DESIGN.md`: never a template, always an original idea, agreed in `DESIGN_CONCEPT.md` before styling.
 3. Before using any library API, look it up: `node_modules/next/dist/docs/` for Next.js, Context7 for everything else, then a web search for what they do not answer. Never rely on memory.
 4. Brand facts live only in `lib/site.ts`; pages are registered only in `lib/pages.ts`. Create pages with `npm run new:page -- path "search phrase"`.
 5. Map each page to one phrase in `KEYWORDS.md` before writing it.
 6. Never invent facts, numbers, reviews or customers.
-7. If `lib/site.ts` still says `example.com`, ask the owner for the real brand facts and main phrases before writing content.
+7. If `lib/site.ts` still says `example.com`, ask the owner for the real brand facts and main phrases before writing content, and work in the project's own repository, never in the starter.
 8. Run `npm run verify` before every commit, and `npm run check:lighthouse` for changed pages. Do not push or deploy unless told to.
 
 <!-- BEGIN:nextjs-agent-rules -->

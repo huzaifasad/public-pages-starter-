@@ -1,6 +1,7 @@
 // Checks every registered page as search engines and AI crawlers receive it: raw HTML, no JavaScript.
 // npm run check:seo                             checks the local production build
 // npm run check:seo -- https://www.example.com  checks a deployed site
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { pages } from "../lib/pages.ts";
@@ -95,17 +96,43 @@ function checkKeywordMap() {
       fail(page.path, `no row in KEYWORDS.md with the phrase "${page.phrase}"`);
 }
 
-/** Every plan must answer for all sections of the rulebook. */
+/** Every plan must answer for all sections of the rulebook and of the design laws. */
 function checkPlans() {
-  const sections = [...readFileSync("SEO_AEO_GEO.md", "utf8").matchAll(/^## ([A-Z])\. /gm)].map((m) => m[1]);
+  const sections = [
+    ...readFileSync("SEO_AEO_GEO.md", "utf8").matchAll(/^## ([A-Z])\. /gm),
+    ...readFileSync("DESIGN.md", "utf8").matchAll(/^## (\d+)\. /gm),
+  ].map((m) => m[1]);
   for (const file of readdirSync("plans").filter((f) => f.endsWith(".md") && f !== "TEMPLATE.md")) {
     const rows = tableRows(`plans/${file}`);
-    for (const letter of sections) {
-      const answer = rows.find(([name]) => name.startsWith(`${letter}. `))?.[1] ?? "";
+    for (const id of sections) {
+      const answer = rows.find(([name]) => name.startsWith(`${id}. `))?.[1] ?? "";
       if (!answer || /\bTODO\b/.test(answer))
-        fail(`plans/${file}`, `rule section ${letter} is not answered`);
+        fail(`plans/${file}`, `rule section ${id} is not answered`);
     }
   }
+}
+
+/** START_HERE.md must name every guide, so an agent that reads its list misses nothing. */
+function checkReadingList() {
+  const list = readFileSync("START_HERE.md", "utf8");
+  for (const file of readdirSync(".").filter((f) => f.endsWith(".md") && f !== "START_HERE.md"))
+    if (!list.includes(`\`${file}\``)) fail("START_HERE.md", `does not list ${file}`);
+}
+
+/** A real project needs its own design and its own repository. */
+function checkRealProject() {
+  if (/\bTODO\b/.test(readFileSync("DESIGN_CONCEPT.md", "utf8").replace(/^One per project.*$/m, "")))
+    fail("DESIGN_CONCEPT.md", "is not finished");
+  for (const folder of ["app", "components"])
+    for (const file of readdirSync(folder, { recursive: true }))
+      if (/\.tsx$/.test(file) && readFileSync(`${folder}/${file}`, "utf8").includes("STARTER LAYOUT"))
+        fail(`${folder}/${file.replaceAll("\\", "/")}`, "still has the starter layout");
+  let remotes = "";
+  try {
+    remotes = execFileSync("git", ["remote", "-v"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  } catch {} // not a git repository yet
+  if (/\/public-pages-starter(\.git)?\s/.test(remotes))
+    fail("git remote", "points at the starter; this project needs its own repository");
 }
 
 /** Checks one page for one crawler and returns its HTML. */
@@ -178,6 +205,8 @@ try {
   }
   checkKeywordMap();
   checkPlans();
+  checkReadingList();
+  if (!isTemplate) checkRealProject();
 
   // Registry
   for (const key of ["path", "title", "description", "phrase"]) {

@@ -60,7 +60,8 @@ const signature = isr
   : "export default function Page() {";
 const loaded = isr ? `\n      <p className="mt-12 max-w-2xl leading-7">{content.text}</p>` : "";
 
-const component = `${cacheImport}import { PageHeader } from "@/components/page-header";
+const component = `// STARTER LAYOUT: a plain wireframe, not a design. Redesign it under DESIGN.md, then delete this line.
+${cacheImport}import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "${path}";

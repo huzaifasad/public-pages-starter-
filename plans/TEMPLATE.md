@@ -1,6 +1,6 @@
 # Plan: TODO name
 
-Copy this file to `plans/YYYY-MM-DD-name.md`. `npm run verify` fails if a row in "Rule coverage" is missing or empty.
+Copy this file to `plans/YYYY-MM-DD-name.md`. `npm run verify` fails if a row in "Rule coverage" or "Design coverage" is missing or empty.
 
 | Item | Value |
 |---|---|
@@ -46,6 +46,22 @@ One row per section of `SEO_AEO_GEO.md`. Write what will be done, or "Not affect
 | O. GEO: AI search visibility | TODO |
 | P. Next.js specifics | TODO |
 | Q. Measurement | TODO |
+
+## Design coverage
+
+One row per section of `DESIGN.md`, answered in the same way.
+
+| Section | What this plan does about it |
+|---|---|
+| 1. Original, never a template | TODO |
+| 2. Creative in the idea, familiar in the use | TODO |
+| 3. How people see and decide | TODO |
+| 4. Usability heuristics (HCI) | TODO |
+| 5. Persuasion | TODO |
+| 6. Trust | TODO |
+| 7. Accessible to everyone | TODO |
+| 8. Design serves search and AI answers | TODO |
+| 9. Method and proof | TODO |
 
 ## Phases
 
