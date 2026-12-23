@@ -11,6 +11,8 @@ export type Page = {
   description: string;
   /** YYYY-MM-DD. Change it only when the content really changes. */
   updated: string;
+  /** SSG: fixed at build time. ISR: also refreshed later through `use cache`. The check confirms it. */
+  rendering: "SSG" | "ISR";
   /** Only for articles with a real, visible author. */
   article?: { author: string; authorUrl?: string; published: string };
 };
@@ -22,8 +24,9 @@ export const pages: Page[] = [
     phrase: "main search phrase",
     title: "TODO Main Search Phrase",
     description:
-      "TODO one or two true sentences that make this page worth opening.",
+      "TODO one or two true sentences that use the main search phrase naturally.",
     updated: "2026-12-23",
+    rendering: "SSG",
   },
   // new-page: entries are added above this line
 ];

@@ -1,12 +1,11 @@
 // Checks every registered page as search engines and AI crawlers receive it: raw HTML, no JavaScript.
 // npm run check:seo                             checks the local production build
 // npm run check:seo -- https://www.example.com  checks a deployed site
-import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { createServer } from "node:net";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { pages } from "../lib/pages.ts";
 import { site } from "../lib/site.ts";
+import { startServer } from "./server.mjs";
 
 const agents = [
   "Chrome/140",
@@ -60,7 +59,7 @@ const urlOf = (path) => (path === "/" ? site.url : site.url + path);
 
 const liveBase = process.argv[2]?.replace(/\/$/, "");
 let base = liveBase;
-let server;
+let stop;
 
 const get = (path, agent, redirect = "manual") =>
   fetch(base + path, {
@@ -68,29 +67,45 @@ const get = (path, agent, redirect = "manual") =>
     headers: { "user-agent": `Mozilla/5.0 (compatible; ${agent})` },
   });
 
-async function startServer() {
-  if (!existsSync(".next/BUILD_ID")) throw new Error("Run npm run build first.");
-  const port = await new Promise((resolve) => {
-    const probe = createServer().listen(0, () => {
-      const { port } = probe.address();
-      probe.close(() => resolve(port));
-    });
-  });
-  base = `http://localhost:${port}`;
-  server = spawn(
-    process.execPath,
-    ["node_modules/next/dist/bin/next", "start", "-p", String(port)],
-    { stdio: "ignore" },
-  );
-  for (let i = 0; i < 120; i++) {
-    try {
-      await fetch(base);
-      return;
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 250));
+/** Every page must be prerendered, in the way lib/pages.ts says. */
+function checkRendering() {
+  const { routes } = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
+  for (const page of pages) {
+    const route = routes[page.path];
+    if (!route) fail(page.path, "is not prerendered; it must be SSG or ISR");
+    else {
+      const actual = route.initialRevalidateSeconds === false ? "SSG" : "ISR";
+      if (actual !== page.rendering)
+        fail(page.path, `is built as ${actual}, but lib/pages.ts says ${page.rendering}`);
     }
   }
-  throw new Error("The production server did not start.");
+}
+
+const tableRows = (file) =>
+  readFileSync(file, "utf8")
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith("|"))
+    .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
+
+/** Every page needs a row in KEYWORDS.md with the same main phrase. */
+function checkKeywordMap() {
+  const rows = tableRows("KEYWORDS.md");
+  for (const page of pages)
+    if (!rows.some(([path, phrase]) => path === `\`${page.path}\`` && phrase === page.phrase))
+      fail(page.path, `no row in KEYWORDS.md with the phrase "${page.phrase}"`);
+}
+
+/** Every plan must answer for all sections of the rulebook. */
+function checkPlans() {
+  const sections = [...readFileSync("SEO_AEO_GEO.md", "utf8").matchAll(/^## ([A-Z])\. /gm)].map((m) => m[1]);
+  for (const file of readdirSync("plans").filter((f) => f.endsWith(".md") && f !== "TEMPLATE.md")) {
+    const rows = tableRows(`plans/${file}`);
+    for (const letter of sections) {
+      const answer = rows.find(([name]) => name.startsWith(`${letter}. `))?.[1] ?? "";
+      if (!answer || /\bTODO\b/.test(answer))
+        fail(`plans/${file}`, `rule section ${letter} is not answered`);
+    }
+  }
 }
 
 /** Checks one page for one crawler and returns its HTML. */
@@ -117,6 +132,9 @@ async function checkPage(page, agent) {
   if (descriptions.length !== 1 || attr(descriptions[0], "content") !== page.description)
     fail(where, "description missing from head, repeated or different from lib/pages.ts");
 
+  if (!isTemplate && !hasPhrase(page.description, page.phrase))
+    fail(where, "description lacks the phrase words");
+
   const canonicals = tagWith(head, "link", "rel", "canonical");
   const canonical = attr(canonicals[0], "href").replace(/\/$/, "");
   if (canonicals.length !== 1 || canonical !== urlOf(page.path))
@@ -125,6 +143,12 @@ async function checkPage(page, agent) {
   const h1s = visible.match(/<h1[\s>].*?<\/h1>/gs) ?? [];
   if (h1s.length !== 1) fail(where, `${h1s.length} h1 headings, expected 1`);
   else if (!hasPhrase(textOf(h1s[0]), page.phrase)) fail(where, "h1 lacks the phrase words");
+
+  let level = 0;
+  for (const [, next] of visible.matchAll(/<h([1-6])[\s>]/g)) {
+    if (Number(next) > level + 1) fail(where, `heading jumps from h${level} to h${next}`);
+    level = Number(next);
+  }
 
   if (/<div hidden id="S:/.test(html)) fail(where, "content is sent hidden (rule H3)");
   if (/noindex/i.test(head) || /noindex/i.test(response.headers.get("x-robots-tag") ?? ""))
@@ -148,7 +172,12 @@ async function checkPage(page, agent) {
 }
 
 try {
-  if (!liveBase) await startServer();
+  if (!liveBase) {
+    ({ base, stop } = await startServer());
+    checkRendering();
+  }
+  checkKeywordMap();
+  checkPlans();
 
   // Registry
   for (const key of ["path", "title", "description", "phrase"]) {
@@ -277,5 +306,5 @@ try {
     if (isTemplate) console.log("TEMPLATE ONLY, not ready to publish: fill in lib/site.ts and replace every TODO.");
   }
 } finally {
-  server?.kill();
+  stop?.();
 }

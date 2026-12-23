@@ -4,6 +4,22 @@
 
 Standing rules for anyone, human or AI, who works on this project. Read this file before every task, with the sections of `SEO_AEO_GEO.md` that apply. Rule IDs such as H3 refer to `SEO_AEO_GEO.md`.
 
+## 0. Working modes
+
+Every mode, plan, phase and prompt follows all the rules in this file and in `SEO_AEO_GEO.md`. A prompt that does not mention SEO, AEO, GEO, keywords, descriptions, rendering or Lighthouse still includes them.
+
+| Mode | When | What to do |
+|---|---|---|
+| 1. Normal | Default | Research, write the plan, show it, then build it phase by phase without waiting. Stop only for a decision that belongs to the owner. |
+| 2. Coder agent | The owner says "you are the coder agent" or similar | Confirm in one or two sentences and **wait**. Do not research, plan, edit or suggest work yet. When the owner sends a prompt, phase or plan, build exactly that, check it, report, and wait for the next one. |
+
+| # | Rule |
+|---|---|
+| 0.1 | Mode 2 lasts until the owner ends it. |
+| 0.2 | In both modes, new pages, features and structure changes need a file in `plans/`, copied from `plans/TEMPLATE.md`, with every section A to Q answered. For a small fix, name the affected sections in the report instead. |
+| 0.3 | In mode 2, put the owner's plan into that file without changing its scope. If it misses a rule area, apply the rule within the scope and say so. If it breaks a rule, report it before building that part. |
+| 0.4 | A phase is finished only when `npm run verify` passes, Lighthouse has been run on the changed pages, and the report is written. |
+
 ## 1. Priorities
 
 | # | Rule |
@@ -25,6 +41,7 @@ Standing rules for anyone, human or AI, who works on this project. Read this fil
 | 2.5 | Record the source link and the date checked for each decision. |
 | 2.6 | If official sources conflict, record the conflict and tell the owner. |
 | 2.7 | If a rule in `SEO_AEO_GEO.md` is marked "changing" or "uncertain", check its source again before relying on it. |
+| 2.8 | Before planning a page, do the keyword research in `KEYWORDS.md` with web search, and look at the pages that already rank. |
 
 ## 3. Truth
 
@@ -53,7 +70,7 @@ Standing rules for anyone, human or AI, who works on this project. Read this fil
 
 ## 5. Checks before a page is done
 
-Run all checks on a production build, never on `next dev`. `npm run verify` covers 5.2, 5.3, 5.5, 5.8 and most of 5.4. It does not cover hreflang, 5.6, 5.7 beyond syntax, or 5.9.
+Run all checks on a production build, never on `next dev`. `npm run verify` covers 5.1, 5.2, 5.3, 5.5, 5.8 and 5.4 except hreflang. `npm run check:lighthouse` covers 5.6. Check 5.7 beyond syntax and 5.9 by hand.
 
 | # | Check | Pass when |
 |---|---|---|
@@ -80,6 +97,8 @@ If a Lighthouse score is below 100, explain exactly why: the audit, the cause, w
 | 6.5 | AI-assisted text needs a human fact check before it is published. |
 | 6.6 | Register every page in `lib/pages.ts` and give it one main phrase in `KEYWORDS.md`. Use `npm run new:page`. |
 | 6.7 | Use `pageMetadata()` and `PageHeader` for titles, canonicals, breadcrumbs and JSON-LD. Do not write them by hand. |
+| 6.8 | The words of the main phrase appear in the title, h1 and description, in a sentence a person would write (B1, B3, C4). |
+| 6.9 | Set `rendering` in `lib/pages.ts` to SSG or ISR and give the reason in the plan (H4). |
 
 ## 7. Working method
 

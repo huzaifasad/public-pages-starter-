@@ -11,7 +11,8 @@ It makes a site easy to find, read and cite. It cannot promise rankings, traffic
 | `AGENTS.md` | Read automatically by many AI coding tools; points them to the rules |
 | `AGENT_RULES.md` | How to work: priorities, truth, rendering, checks |
 | `SEO_AEO_GEO.md` | The sourced rulebook and the list of search and AI bots |
-| `KEYWORDS.md` | Which search phrase belongs to which page, and the AI answer log |
+| `KEYWORDS.md` | Keyword research steps, which phrase belongs to which page, and the AI answer log |
+| `plans/TEMPLATE.md` | Plan that must answer for every section of the rulebook |
 | `.github/workflows/verify.yml` | Runs `npm run verify` on GitHub for every push and pull request |
 | `.mcp.json` | Connects Context7 (current library docs) in Claude Code. No key needed |
 | `lib/site.ts` | Brand facts, used in text, metadata and structured data |
@@ -22,13 +23,31 @@ It makes a site easy to find, read and cite. It cannot promise rankings, traffic
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local development |
-| `npm run new:page -- pricing "search phrase"` | Creates and registers a page. Add `--article` for an article with a real author |
+| `npm run new:page -- pricing "search phrase"` | Creates and registers a page. Add `--article` for an article with a real author, `--isr` for content that changes after the build |
 | `npm run verify` | Lint, types, production build and SEO check. Must pass before every commit |
+| `npm run check:lighthouse` | Lighthouse, 3 runs each on mobile and desktop. Add page names to limit it: `-- home pricing` |
 | `npm run check:seo -- https://www.example.com` | Runs the SEO check against the deployed site |
 | `npm run indexnow -- --init` | Creates the IndexNow key file, once per project |
 | `npm run indexnow -- home pricing` | Tells Bing and other IndexNow engines about changed pages, after a deploy |
 
-Write page paths without a leading slash. Node.js 22.18 or later is required.
+Write page paths without a leading slash. Node.js 22.19 or later is required.
+
+## Two ways to work with an AI agent
+
+| Say | What happens |
+|---|---|
+| Your request, as usual | It researches, writes a plan covering every rule area, then builds it |
+| "You are the coder agent" | It confirms and waits. You send the prompt, phase or plan; it builds only that, reports and waits again |
+
+The SEO, AEO, GEO, keyword and speed rules apply in both, even when your prompt does not mention them.
+
+## SSG, ISR or SSR
+
+| Type | Use for | How |
+|---|---|---|
+| SSG | Content known at build time | `npm run new:page` (default) |
+| ISR | Content that changes between builds, such as prices from a database | `--isr`. Refreshes about daily, or after `POST /api/revalidate` with `REVALIDATE_SECRET` (see `.env.example`) |
+| SSR | Only data that differs per visitor. Never for public pages | Not scaffolded |
 
 ## Start a new project
 
@@ -48,7 +67,7 @@ Write page paths without a leading slash. Node.js 22.18 or later is required.
 | Verify the site, put the tokens in `lib/site.ts`, submit `/sitemap.xml` | Google Search Console and Bing Webmaster Tools |
 | Run `npm run check:seo -- <live address>` | This repository |
 | Test one page of each type | Google Rich Results Test and Schema Markup Validator |
-| Run Lighthouse 3 times on mobile and desktop | Chrome |
+| Run Lighthouse on the live address too | PageSpeed Insights |
 | Add official profiles to `sameAs`; get genuine listings and reviews | `lib/site.ts` and independent sites |
 | Record which questions chatbots answer with your name, monthly | `KEYWORDS.md` |
 
@@ -58,10 +77,12 @@ Every registered page is fetched as 11 crawlers, including those of Google, Bing
 
 | Area | Checked |
 |---|---|
-| Page | Status 200, unique title and description, canonical, one h1, phrase words in title and h1, language, alt text, no hidden content, no leftover TODO |
+| Rendering | Each page is really built as SSG or ISR, as declared |
+| Planning | Each page has its phrase in `KEYWORDS.md`; each plan answers every rule section |
+| Page | Status 200, unique title and description, canonical, one h1, phrase words in title, h1 and description, heading order, language, alt text, no hidden content, no leftover TODO |
 | Structured data | Present and parses. Google's own test is still needed |
 | Links | No broken internal link or section; every page reachable from the home page |
 | Site | Real 404s, robots.txt, sitemap, logo and social image |
 | Live site only | The other host redirects permanently |
 
-Pages from a CMS are not in `lib/pages.ts`, so extend the sitemap and the check before adding them.
+Not built in yet: several languages (section K) and address patterns such as `/blog/[slug]` filled from a CMS (G5, H5, P5). Extend the sitemap and the check before adding them.

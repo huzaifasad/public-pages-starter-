@@ -15,14 +15,14 @@ The reference for every public page. Checked on 2026-12-23 against Next.js 16.5.
 | Next.js links | Point to the public site. The version-exact copy is in `node_modules/next/dist/docs/app/` |
 | Recheck | Before launch, after each Next.js upgrade, and in March 2027 (Bing and Google AI preference changes) |
 
-This file has 161 rules and 28 bot entries.
+This file has 164 rules and 28 bot entries.
 
 ## Contents and coverage
 
 | Section | Rules | Sources |
 |---|---|---|
 | A. Google fundamentals | 13 | 11 |
-| B. Keywords and on-page text | 7 | 7 |
+| B. Keywords and on-page text | 10 | 12 |
 | C. Titles, descriptions, headings and dates | 11 | 12 |
 | D. Canonicals, duplicates and URLs | 9 | 9 |
 | E. Crawling, robots and indexing control | 11 | 12 |
@@ -69,6 +69,9 @@ This file has 161 rules and 28 bot entries.
 | B5 | Do not choose a domain or URL for its keywords alone. | Google says they have hardly any ranking effect beyond appearing in breadcrumbs. | https://developers.google.com/search/docs/fundamentals/seo-starter-guide (2026-12-01) | 2026-12-23 | current | Short, readable slugs. | Review the route list. |
 | B6 | Do not write to a target word count. | Google has no preferred word count. | https://developers.google.com/search/docs/fundamentals/creating-helpful-content (2026-10-05)<br>https://developers.google.com/search/docs/fundamentals/seo-starter-guide (2026-12-01) | 2026-12-23 | current | End the page when the question is fully answered. | Editorial review. |
 | B7 | Never state a search volume, ranking or difficulty number without a named tool, country and date. | This project's own rule against invented data. Search Console supplies measured queries for our own pages. | https://support.google.com/webmasters/answer/7576553?hl=en (n/d) | 2026-12-23 | current | Keep keyword notes outside the app, with source and date. | Each number traces to an export. |
+| B8 | Start keyword research from wordings people really type, and from the pages already published on the topic. | Google says autocomplete predictions reflect real searches, though not simply the most common ones. Its Trends guide advises looking at existing content first. | https://support.google.com/websearch/answer/7368877?hl=en (n/d)<br>https://developers.google.com/search/docs/monitor-debug/trends-start (2025-12-10) | 2026-12-23 | current | Record the evidence in `KEYWORDS.md`. | Each phrase has a source and date. |
+| B9 | Read Google Trends as relative interest, never as search volume. Use Keyword Planner for estimates. | Trends is scaled 0 to 100 and has added noise, most visible for rare queries. Keyword ideas in Keyword Planner need an account with billing information. | https://support.google.com/trends/answer/4365533?hl=en (n/d)<br>https://support.google.com/google-ads/answer/7337243?hl=en (n/d) | 2026-12-23 | current | No code. | No Trends figure is written as a volume. |
+| B10 | After launch, compare Bing's grounding queries with our phrases. | They show the phrases behind AI citations in the AI Performance report, now with topics and citation share. | https://blogs.bing.com/search/2026/6/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare/ (2026-06-16) | 2026-12-23 | changing | No code. | Reviewed monthly; gaps are added to `KEYWORDS.md`. |
 
 ## C. Titles, descriptions, headings and dates
 

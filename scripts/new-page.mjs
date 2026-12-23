@@ -1,14 +1,16 @@
-// Usage: npm run new:page -- pricing "search phrase" [--article]
+// Usage: npm run new:page -- pricing "search phrase" [--article] [--isr]
 // Write the path without a leading slash: Git Bash on Windows turns "/pricing" into a disk path.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const article = args.includes("--article");
-const [slug = "", phrase] = args.filter((a) => a !== "--article");
+const isr = args.includes("--isr");
+const unknown = args.filter((a) => a.startsWith("--") && !["--article", "--isr"].includes(a));
+const [slug = "", phrase] = args.filter((a) => !a.startsWith("--"));
 const path = `/${slug.replace(/^\//, "")}`;
 
-if (!phrase || !/^(\/[a-z0-9]+(-[a-z0-9]+)*)+$/.test(path)) {
-  console.error('Usage: npm run new:page -- pricing "search phrase" [--article]');
+if (unknown.length || !phrase || !/^(\/[a-z0-9]+(-[a-z0-9]+)*)+$/.test(path)) {
+  console.error('Usage: npm run new:page -- pricing "search phrase" [--article] [--isr]');
   console.error("Example paths: pricing, blog/my-article. Lowercase letters, numbers and single hyphens, no leading slash.");
   process.exit(1);
 }
@@ -32,19 +34,40 @@ const entry = `  {
     name: "TODO short link name",
     phrase: ${JSON.stringify(phrase)},
     title: "TODO title that contains the phrase naturally",
-    description: "TODO one or two true sentences that make this page worth opening.",
-    updated: "${today}",${article ? `\n    article: { author: "TODO real author name", published: "${today}" },` : ""}
+    description: "TODO one or two true sentences that use the phrase naturally.",
+    updated: "${today}",
+    rendering: "${isr ? "ISR" : "SSG"}",${article ? `\n    article: { author: "TODO real author name", published: "${today}" },` : ""}
   },
 `;
 
-const component = `import { PageHeader } from "@/components/page-header";
+const cacheImport = isr ? `import { cacheLife, cacheTag } from "next/cache";\n` : "";
+const loader = isr
+  ? `// Rebuilt in the background about once a day, or sooner through POST /api/revalidate.
+async function getContent() {
+  "use cache";
+  cacheLife("days");
+  cacheTag(path);
+  // TODO load the real data here. Let errors throw instead of returning empty content.
+  return { text: "TODO content from the data source" };
+}
+
+`
+  : "";
+const signature = isr
+  ? `export default async function Page() {
+  // Await here, never inside <Suspense>, so crawlers get the full text (rule H3).
+  const content = await getContent();`
+  : "export default function Page() {";
+const loaded = isr ? `\n      <p className="mt-12 max-w-2xl leading-7">{content.text}</p>` : "";
+
+const component = `${cacheImport}import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "${path}";
 
 export const metadata = pageMetadata(path);
 
-export default function Page() {
+${loader}${signature}
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16">
       <PageHeader path={path} h1="TODO heading that contains the phrase naturally" />
@@ -58,7 +81,7 @@ export default function Page() {
         <p className="mt-4 leading-7 text-zinc-700">
           TODO A true answer with facts of our own: numbers, screenshots, steps.
         </p>
-      </section>
+      </section>${loaded}
     </main>
   );
 }
@@ -66,6 +89,6 @@ export default function Page() {
 
 mkdirSync(`app${path}`, { recursive: true });
 writeFileSync(file, component);
-writeFileSync(registry, source.replace(marker, entry + marker));
+writeFileSync(registry, source.replace(marker, () => entry + marker));
 console.log(`Created ${file} and its entry in ${registry}.`);
-console.log("Next: replace every TODO, add the phrase to KEYWORDS.md, then run npm run verify.");
+console.log("Next: add the phrase to KEYWORDS.md, replace every TODO, then run npm run verify.");
