@@ -15,6 +15,15 @@ export function pageMetadata(path: string): Metadata {
     title: fullTitle,
     description,
     locale: site.locale,
+    // Needed on every page: setting openGraph here drops the image inherited from app/.
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name}: ${site.tagline}`,
+      },
+    ],
   };
   return {
     title: { absolute: fullTitle },

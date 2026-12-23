@@ -1,13 +1,15 @@
-// Usage: npm run new:page -- /path "search phrase" [--article]
+// Usage: npm run new:page -- pricing "search phrase" [--article]
+// Write the path without a leading slash: Git Bash on Windows turns "/pricing" into a disk path.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const article = args.includes("--article");
-const [path, phrase] = args.filter((a) => a !== "--article");
+const [slug = "", phrase] = args.filter((a) => a !== "--article");
+const path = `/${slug.replace(/^\//, "")}`;
 
 if (!phrase || !/^(\/[a-z0-9]+(-[a-z0-9]+)*)+$/.test(path)) {
-  console.error('Usage: npm run new:page -- /path "search phrase" [--article]');
-  console.error("The path uses lowercase letters, numbers and single hyphens.");
+  console.error('Usage: npm run new:page -- pricing "search phrase" [--article]');
+  console.error("Example paths: pricing, blog/my-article. Lowercase letters, numbers and single hyphens, no leading slash.");
   process.exit(1);
 }
 

@@ -1,6 +1,6 @@
-// Tells Bing and the other IndexNow engines about changed pages. Google does not list itself as a participant.
+// Tells Bing and the other IndexNow engines about changed pages. Google is not named in the IndexNow documentation we read.
 // npm run indexnow -- --init        creates the key file once per project, then deploy
-// npm run indexnow -- / /pricing    sends pages that were really added, changed or removed, after the deploy
+// npm run indexnow -- home pricing  sends pages that were really added, changed or removed, after the deploy
 import { randomBytes } from "node:crypto";
 import { readdirSync, writeFileSync } from "node:fs";
 import { site } from "../lib/site.ts";
@@ -22,8 +22,8 @@ const stop = (message) => {
   console.error(message);
   process.exit(1);
 };
-if (!args.length || args.some((a) => !a.startsWith("/")))
-  stop("Usage: npm run indexnow -- / /changed-page   (or --init the first time)");
+if (!args.length || args.some((a) => !/^[a-z0-9][a-z0-9/-]*$/.test(a)))
+  stop("Usage: npm run indexnow -- home pricing   (no leading slash; --init the first time)");
 if (!keyFile) stop("No key yet. Run: npm run indexnow -- --init");
 
 const key = keyFile.replace(".txt", "");
@@ -39,7 +39,7 @@ const response = await fetch("https://api.indexnow.org/indexnow", {
     host: new URL(site.url).host,
     key,
     keyLocation,
-    urlList: args.map((path) => (path === "/" ? site.url : site.url + path)),
+    urlList: args.map((path) => (path === "home" ? site.url : `${site.url}/${path}`)),
   }),
 });
 if (![200, 202].includes(response.status))

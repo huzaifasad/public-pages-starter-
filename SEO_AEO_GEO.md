@@ -1,6 +1,6 @@
 # SEO, AEO and GEO rulebook
 
-The reference for every page on skoolora.com. Checked on 2026-12-23 against Next.js 16.5.3 and React 19.3.1.
+The reference for every public page. Checked on 2026-12-23 against Next.js 16.5.3 and React 19.3.1.
 
 | Item | Meaning |
 |---|---|

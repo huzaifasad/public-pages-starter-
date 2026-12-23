@@ -1,6 +1,6 @@
 # Agent rules
 
-Standing rules for anyone, human or AI, who works on skoolora.com. Read this file and `SEO_AEO_GEO.md` before every task. Rule IDs such as H3 refer to `SEO_AEO_GEO.md`.
+Standing rules for anyone, human or AI, who works on this project. Read this file before every task, with the sections of `SEO_AEO_GEO.md` that apply. Rule IDs such as H3 refer to `SEO_AEO_GEO.md`.
 
 ## 1. Priorities
 
@@ -51,7 +51,7 @@ Standing rules for anyone, human or AI, who works on skoolora.com. Read this fil
 
 ## 5. Checks before a page is done
 
-Run all checks on a production build (`next build`, then `next start`), never on `next dev`.
+Run all checks on a production build, never on `next dev`. `npm run verify` covers 5.2, 5.3, 5.5, 5.8 and most of 5.4. It does not cover hreflang, 5.6, 5.7 beyond syntax, or 5.9.
 
 | # | Check | Pass when |
 |---|---|---|
@@ -76,6 +76,8 @@ If a Lighthouse score is below 100, explain exactly why: the audit, the cause, w
 | 6.3 | Mark up only what the reader can see, and only with types Google or another named consumer still supports (section M). |
 | 6.4 | Generated pages must pass a quality check before they are built or indexed (section L). |
 | 6.5 | AI-assisted text needs a human fact check before it is published. |
+| 6.6 | Register every page in `lib/pages.ts` and give it one main phrase in `KEYWORDS.md`. Use `npm run new:page`. |
+| 6.7 | Use `pageMetadata()` and `PageHeader` for titles, canonicals, breadcrumbs and JSON-LD. Do not write them by hand. |
 
 ## 7. Working method
 

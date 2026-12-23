@@ -31,8 +31,13 @@ const starterFiles = {
   "public/logo.png": "2ed47853e192f4d65c7c7938e31e1de6ad438e0d98834283e14a7f2cc32379c5",
 };
 
-const problems = [];
-const fail = (where, what) => problems.push(`${where}: ${what}`);
+// "place: problem" -> crawler names that saw it
+const problems = new Map();
+const fail = (where, what) => {
+  const [place, agent] = where.split(" as ");
+  const key = `${place}: ${what}`;
+  problems.set(key, [...(problems.get(key) ?? []), ...(agent ? [agent] : [])]);
+};
 const decode = (s = "") =>
   s
     .replace(/&quot;/g, '"')
@@ -257,9 +262,12 @@ try {
     }
   }
 
-  if (problems.length) {
-    console.error(`SEO check failed with ${problems.length} problem(s):`);
-    for (const problem of problems) console.error(`  - ${problem}`);
+  if (problems.size) {
+    console.error(`SEO check failed with ${problems.size} problem(s):`);
+    for (const [problem, seenBy] of problems)
+      console.error(
+        `  - ${problem}${seenBy.length && seenBy.length < agents.length ? ` (${seenBy.join(", ")})` : ""}`,
+      );
     process.exitCode = 1;
   } else {
     console.log(`SEO check passed: ${pages.length} page(s), ${agents.length} crawler names, ${base}`);

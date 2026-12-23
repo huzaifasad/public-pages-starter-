@@ -1,3 +1,15 @@
+# Read this before every task
+
+This is a starter for public websites. SEO, AEO and GEO come first.
+
+1. Read `AGENT_RULES.md` in full. It is mandatory.
+2. Read the sections of `SEO_AEO_GEO.md` that apply to the task, and always "Never do".
+3. Before using any library API, look it up: `node_modules/next/dist/docs/` for Next.js, Context7 for everything else. Never rely on memory.
+4. Brand facts live only in `lib/site.ts`; pages are registered only in `lib/pages.ts`. Create pages with `npm run new:page -- path "search phrase"`.
+5. Map each page to one phrase in `KEYWORDS.md` before writing it.
+6. Never invent facts, numbers, reviews or customers.
+7. Run `npm run verify` before every commit. Do not push or deploy unless told to.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
