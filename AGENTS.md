@@ -1,10 +1,12 @@
 # Read this before every task
 
-New session or new project: read `START_HERE.md` and every file it lists first.
+New session or new project: read `START_HERE.md` and every file it lists first. **The first message is only context: read, reply, wait. Build nothing.**
+
+After that, do one step of `PROGRESS.md` at a time and wait for the owner's yes after each: measurements, design idea, design tokens, then one page at a time, and big pages one section at a time.
 
 This is the starter for the public pages of every project. SEO, AEO, GEO and original, persuasive design are equally required, and the rules are mandatory whatever the brand.
 
-1. Read `AGENT_RULES.md` in full. It is mandatory. Section 0 has two modes: normally, plan first and then build. If the owner says "you are the coder agent", confirm and wait for their prompt, phase or plan. The same rules apply in both.
+1. Read `AGENT_RULES.md` in full. It is mandatory. Section 0 has two modes: normally, you propose the next step, do it and wait. If the owner says "you are the coder agent", confirm and wait for their prompt, phase or plan. The same rules apply in both.
 2. Read the sections of `SEO_AEO_GEO.md` that apply to the task, and always "Never do". For anything visible, read `DESIGN.md`: never a template, always an original idea, agreed in `DESIGN_CONCEPT.md` before styling.
 3. Before using any library API, look it up: `node_modules/next/dist/docs/` for Next.js, Context7 for everything else, then a web search for what they do not answer. Never rely on memory.
 4. Brand facts live only in `lib/site.ts`; pages are registered only in `lib/pages.ts`. Create pages with `npm run new:page -- path "search phrase"`.

@@ -65,6 +65,8 @@ One row per section of `DESIGN.md`, answered in the same way.
 
 ## Phases
 
+One page, or one section of a big page, per phase. Wait for the owner after each one, and keep `PROGRESS.md` up to date.
+
 | Phase | Work | Done when |
 |---|---|---|
 | 1 | TODO | TODO |

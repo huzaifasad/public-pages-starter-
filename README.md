@@ -16,11 +16,14 @@ Website: [address, or "none yet"]
 What it does: [one or two sentences]
 For: [customers and country]
 Contact: [email, phone, street address if there is one]
-Tell me if your keyword research is too weak and you need Semrush data from me.
-Then show me the plan and three original design ideas, and wait for my go.
+This first message is only for context. Do not build, change or research anything yet.
+Reply with: what you understood, what matters most, what must be measured first, and your questions. Then wait.
+After that, one step of PROGRESS.md at a time, and wait for my yes after each one.
+Design tokens come first. Then one page at a time, and big pages one section at a time.
+Tell me when keyword research is too weak and you need Semrush data from me.
 ```
 
-For coder mode, replace the last line with: `You are the coder agent.`
+For coder mode, add this line at the end: `You are the coder agent.`
 
 Send it again in every new session.
 
@@ -30,6 +33,7 @@ Send it again in every new session.
 |---|---|
 | `START_HERE.md` | The message to give an agent, and the reading order |
 | `DESIGN.md` | Design laws: originality, perception, HCI heuristics, honest persuasion. No tokens |
+| `PROGRESS.md` | The steps, your approvals, what is measured first, and the speed limits |
 | `DESIGN_CONCEPT.md` | Each project's own idea and tokens, filled in per project |
 | `AGENTS.md`, `CLAUDE.md` | Read automatically by many AI coding tools; points them to the rules |
 | `AGENT_RULES.md` | How to work: priorities, truth, rendering, checks |
@@ -46,7 +50,7 @@ Send it again in every new session.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local development |
-| `npm run new:page -- pricing "search phrase"` | Creates and registers a page. Add `--article` for an article with a real author, `--isr` for content that changes after the build |
+| `npm run new:page -- pricing "search phrase"` | Creates and registers one page. Refuses until every earlier step is approved. Add `--article` for an article with a real author, `--isr` for content that changes after the build |
 | `npm run verify` | Lint, types, production build and SEO check. Must pass before every commit |
 | `npm run check:lighthouse` | Lighthouse, 3 runs each on mobile and desktop. Add page names to limit it: `-- home pricing` |
 | `npm run check:seo -- https://www.example.com` | Runs the SEO check against the deployed site |
@@ -59,8 +63,11 @@ Write page paths without a leading slash. Node.js 22.19 or later is required.
 
 | Say | What happens |
 |---|---|
-| Your request, as usual | It researches, writes a plan covering every rule area, then builds it |
-| "You are the coder agent" | It confirms and waits. You send the prompt, phase or plan; it builds only that, reports and waits again |
+| The message above | It reads everything, answers with its understanding and questions, and waits. It builds nothing |
+| "Go" or "yes" | It does the next step only, shows it and waits again |
+| "You are the coder agent" | The same, but you write each prompt, phase or plan yourself |
+
+The steps are always: context, research and measurements, design idea, design tokens, header and footer, then one page at a time (big pages one section at a time), then launch.
 
 The SEO, AEO, GEO, keyword and speed rules apply in both, even when your prompt does not mention them.
 
@@ -83,7 +90,7 @@ The SEO, AEO, GEO, keyword and speed rules apply in both, even when your prompt 
 5. Agree the design in `DESIGN_CONCEPT.md`: three original ideas, the owner picks one, then the tokens. The starter has no layout or styling on purpose: design your own in every file marked STARTER LAYOUT.
 6. Update the home entry in `lib/pages.ts` and rewrite `app/page.tsx`. Delete any public key file (`public/<32 characters>.txt`) copied from another project.
 7. Add pages with `npm run new:page` and replace every TODO.
-8. Run `npm run verify`. Once `url` in `lib/site.ts` is real, it fails while any TODO, example value, starter image, starter layout or unfinished design concept is left, or if the project still points at the starter repository.
+8. Run `npm run verify`. While you build, it lists what is still to do. From the Launch step on, it fails while any TODO, example value, starter image, starter layout or unfinished design concept is left. It always fails if the project still points at the starter repository.
 
 ## When the site goes live
 
@@ -104,6 +111,7 @@ Every registered page is fetched as 11 crawlers, including those of Google, Bing
 | Area | Checked |
 |---|---|
 | Rendering | Each page is really built as SSG or ISR, as declared |
+| Steps | Only one step is open, none was skipped, and no page was built before the tokens were approved |
 | Planning | Each page has its phrase in `KEYWORDS.md`; each plan answers every rule section |
 | Page | Status 200, unique title and description, canonical, one h1, phrase words in title, h1 and description, heading order, language, alt text, no hidden content, no leftover TODO |
 | Structured data | Present and parses. Google's own test is still needed |

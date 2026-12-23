@@ -153,7 +153,7 @@ Design never removes a rule from `SEO_AEO_GEO.md`. If the two clash, find anothe
 | 9.3 | Create three ideas; run the swap test | The owner has chosen one |
 | 9.4 | Look up every design, motion or 3D library in Context7 before using it | The version and cost are in the plan |
 | 9.5 | Decide tokens from the idea | Section 5 of `DESIGN_CONCEPT.md` is filled |
-| 9.6 | Build phone and desktop, then **look** at real screenshots at 360, 768 and 1440 pixels wide | No overflow, no clash, idea is visible |
+| 9.6 | After the owner approves the tokens, build one page at a time, or one section of a big page: phone and desktop, then **look** at real screenshots at 360, 768 and 1440 pixels wide | No overflow, no clash, idea is visible, and the owner has approved it before the next one |
 | 9.7 | Five-second test: what is it, for whom, what can I do? | Someone who did not build it answers correctly |
 | 9.8 | Check the ten heuristics, keyboard use, reduced motion and the page with JavaScript off | Problems are listed and fixed |
 | 9.9 | Report which laws shaped the design and what is only our opinion | It is in the report |

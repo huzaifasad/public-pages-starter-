@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { pages } from "../lib/pages.ts";
 import { site } from "../lib/site.ts";
+import { progressProblems, readProgress, tableRows } from "./progress.mjs";
 import { startServer } from "./server.mjs";
 
 const agents = [
@@ -32,12 +33,24 @@ const starterFiles = {
   "public/logo.png": "b39ba165c53c05e85a0a66813879c44c5c656acf9dcc614132ccc8cbe95ecbad",
 };
 
+const liveBase = process.argv[2]?.replace(/\/$/, "");
+const launching =
+  Boolean(liveBase) ||
+  readProgress().some((row) => row.what.startsWith("Launch") && row.status !== "not started");
+
 // "place: problem" -> crawler names that saw it
 const problems = new Map();
 const fail = (where, what) => {
   const [place, agent] = where.split(" as ");
   const key = `${place}: ${what}`;
   problems.set(key, [...(problems.get(key) ?? []), ...(agent ? [agent] : [])]);
+};
+// Starter leftovers are normal while a project is being built. They block it from the Launch step on.
+const leftovers = new Set();
+const leftover = (where, what) => {
+  if (isTemplate) return;
+  if (launching) fail(where, what);
+  else leftovers.add(`${where.split(" as ")[0]}: ${what}`);
 };
 const decode = (s = "") =>
   s
@@ -58,7 +71,6 @@ const hasPhrase = (text, phrase) => {
 };
 const urlOf = (path) => (path === "/" ? site.url : site.url + path);
 
-const liveBase = process.argv[2]?.replace(/\/$/, "");
 let base = liveBase;
 let stop;
 
@@ -81,12 +93,6 @@ function checkRendering() {
     }
   }
 }
-
-const tableRows = (file) =>
-  readFileSync(file, "utf8")
-    .split(/\r?\n/)
-    .filter((line) => line.startsWith("|"))
-    .map((line) => line.split("|").slice(1, -1).map((cell) => cell.trim()));
 
 /** Every page needs a row in KEYWORDS.md with the same main phrase. */
 function checkKeywordMap() {
@@ -119,14 +125,27 @@ function checkReadingList() {
     if (!list.includes(`\`${file}\``)) fail("START_HERE.md", `does not list ${file}`);
 }
 
+/** One step at a time, and every page has its row. */
+function checkProgress() {
+  const rows = readProgress();
+  for (const problem of progressProblems(rows)) fail("PROGRESS.md", problem);
+  const tokens = rows.find((row) => row.what.startsWith("Design tokens"));
+  for (const page of pages) {
+    // The starter's own placeholder home page needs no row until it is really built.
+    if (page.path === "/" && (isTemplate || !launching)) continue;
+    if (!rows.some((row) => row.page === page.path)) fail("PROGRESS.md", `has no row for the page ${page.path}`);
+    if (tokens?.status !== "approved") fail(page.path, "was built before the design tokens were approved");
+  }
+}
+
 /** A real project needs its own design and its own repository. */
 function checkRealProject() {
   if (/\bTODO\b/.test(readFileSync("DESIGN_CONCEPT.md", "utf8").replace(/^One per project.*$/m, "")))
-    fail("DESIGN_CONCEPT.md", "is not finished");
+    leftover("DESIGN_CONCEPT.md", "is not finished");
   for (const folder of ["app", "components"])
     for (const file of readdirSync(folder, { recursive: true }))
       if (/\.tsx$/.test(file) && readFileSync(`${folder}/${file}`, "utf8").includes("STARTER LAYOUT"))
-        fail(`${folder}/${file.replaceAll("\\", "/")}`, "still has the starter layout");
+        leftover(`${folder}/${file.replaceAll("\\", "/")}`, "still has the starter layout");
   let remotes = "";
   try {
     remotes = execFileSync("git", ["remote", "-v"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
@@ -182,7 +201,7 @@ async function checkPage(page, agent) {
     fail(where, "page is noindex");
   if (tagWith(head, "meta", "name", "keywords").length) fail(where, "keywords meta tag (rule B4)");
   if (!new RegExp(`<html[^>]*\\slang="${site.lang}"`).test(html)) fail(where, "wrong html lang");
-  if (!isTemplate && /\bTODO\b/.test(html)) fail(where, "TODO text is still on the page");
+  if (/\bTODO\b/.test(html)) leftover(where, "TODO text is still on the page");
   for (const img of visible.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) fail(where, `image without alt: ${img.slice(0, 80)}`);
 
@@ -206,6 +225,7 @@ try {
   checkKeywordMap();
   checkPlans();
   checkReadingList();
+  checkProgress();
   if (!isTemplate) checkRealProject();
 
   // Registry
@@ -300,13 +320,13 @@ try {
   } else {
     for (const [path, html] of htmlByPath)
       for (const text of starterText)
-        if (html.toLowerCase().includes(text)) fail(path, `still contains "${text}"`);
+        if (html.toLowerCase().includes(text)) leftover(path, `still contains "${text}"`);
     for (const [file, hash] of Object.entries(starterFiles))
       if (
         existsSync(file) &&
         createHash("sha256").update(readFileSync(file)).digest("hex") === hash
       )
-        fail(file, "is still the starter image");
+        leftover(file, "is still the starter image");
   }
 
   // Deployed site only: the other host must redirect permanently
@@ -323,6 +343,10 @@ try {
     }
   }
 
+  if (leftovers.size) {
+    console.log("Still to do before the Launch step (not a failure yet):");
+    for (const item of leftovers) console.log(`  - ${item}`);
+  }
   if (problems.size) {
     console.error(`SEO check failed with ${problems.size} problem(s):`);
     for (const [problem, seenBy] of problems)

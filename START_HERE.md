@@ -10,11 +10,14 @@ Website: [address, or "none yet"]
 What it does: [one or two sentences]
 For: [customers and country]
 Contact: [email, phone, street address if there is one]
-Tell me if your keyword research is too weak and you need Semrush data from me.
-Then show me the plan and three original design ideas, and wait for my go.
+This first message is only for context. Do not build, change or research anything yet.
+Reply with: what you understood, what matters most, what must be measured first, and your questions. Then wait.
+After that, one step of PROGRESS.md at a time, and wait for my yes after each one.
+Design tokens come first. Then one page at a time, and big pages one section at a time.
+Tell me when keyword research is too weak and you need Semrush data from me.
 ```
 
-For coder mode, replace the last line with: `You are the coder agent.`
+For coder mode, add this line at the end: `You are the coder agent.`
 
 ## Read in this order
 
@@ -26,13 +29,27 @@ For coder mode, replace the last line with: `You are the coder agent.`
 | 4 | `DESIGN.md` | The laws of design: originality, human perception, usability, honest persuasion |
 | 5 | `DESIGN_CONCEPT.md` | This project's own idea and its tokens. All TODO means nothing is decided yet |
 | 6 | `KEYWORDS.md` | Keyword research steps, phrase map, AI answer log |
-| 7 | `plans/TEMPLATE.md` | The plan every piece of work starts from, then any newer plan in `plans/` |
-| 8 | `README.md` | Commands, new project steps, launch steps |
-| 9 | `lib/site.ts` and `lib/pages.ts` | Brand facts and the page list |
+| 7 | `PROGRESS.md` | Where the project is now, what the owner approved, what to measure, the speed limits |
+| 8 | `plans/TEMPLATE.md` | The plan every piece of work starts from, then any newer plan in `plans/` |
+| 9 | `README.md` | Commands, new project steps, launch steps |
+| 10 | `lib/site.ts` and `lib/pages.ts` | Brand facts and the page list |
 
 `CLAUDE.md` only loads `AGENTS.md` for Claude Code.
 
 Read all files in full once per session. Later, return to the sections that apply.
+
+## Your first answer
+
+The first message only gives you context, whatever it says about the project. Read; do not build, change files, install, plan pages or design. Reply with these parts, then **stop and wait**:
+
+| Part | Content |
+|---|---|
+| Understood | The project, customers, country, mode and current step in `PROGRESS.md` |
+| What matters most | The SEO, AEO, GEO, design and speed rules that decide this project |
+| To measure first | What you will measure in step 1, and what you need access to |
+| Questions | Everything unclear, in one list |
+
+If `PROGRESS.md` shows approved steps, this is a running project: say which step is next, and still wait.
 
 ## Before you answer
 

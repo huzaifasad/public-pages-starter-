@@ -10,7 +10,7 @@ Every mode, plan, phase and prompt follows all the rules in this file, in `SEO_A
 
 | Mode | When | What to do |
 |---|---|---|
-| 1. Normal | Default | Research, write the plan, show it, then build it phase by phase without waiting. Stop only for a decision that belongs to the owner. |
+| 1. Normal | Default | You propose and do the next step of `PROGRESS.md`, then show it and **wait** for the owner's yes. |
 | 2. Coder agent | The owner says "you are the coder agent" or similar | Confirm in one or two sentences and **wait**. Do not research, plan, edit or suggest work yet. When the owner sends a prompt, phase or plan, build exactly that, check it, report, and wait for the next one. |
 
 | # | Rule |
@@ -18,7 +18,13 @@ Every mode, plan, phase and prompt follows all the rules in this file, in `SEO_A
 | 0.1 | Mode 2 lasts until the owner ends it. |
 | 0.2 | In both modes, new pages, features and structure changes need a file in `plans/`, copied from `plans/TEMPLATE.md`, with every section of `SEO_AEO_GEO.md` (A to Q) and `DESIGN.md` (1 to 9) answered. For a small fix, name the affected sections in the report instead. |
 | 0.3 | In mode 2, put the owner's plan into that file without changing its scope. If it misses a rule area, apply the rule within the scope and say so. If it breaks a rule, report it before building that part. |
-| 0.4 | A phase is finished only when `npm run verify` passes, Lighthouse has been run on the changed pages, and the report is written. |
+| 0.4 | A step is finished only when `npm run verify` passes, Lighthouse has been run on the changed pages, and the report is written. |
+| 0.5 | The first message of a session is only context. Read, reply as described in `START_HERE.md`, and wait. Never build a page, a section or anything else in answer to it. |
+| 0.6 | Work through `PROGRESS.md` one row at a time: context, research and measurements, design idea, design tokens, shared header and footer, then pages. Never start the next row before the owner approves the current one. |
+| 0.7 | Design tokens come before any page. Put them in `app/globals.css`, and show them to the owner in a plain preview file in `design/`, not on a public page. |
+| 0.8 | Build one page at a time. A page with more than three sections is big: build it one section at a time and wait after each. Never build a whole site, or two pages, in one go, even if a prompt describes them all; ask which comes first. |
+| 0.9 | Measure before building (step 1) and after every step, against the speed limits in `PROGRESS.md`. |
+| 0.10 | "Go", "ok" or "yes" approves only the step just shown. Only the owner can approve; never fill it in for them. |
 
 ## 1. Priorities
 
@@ -26,7 +32,7 @@ Every mode, plan, phase and prompt follows all the rules in this file, in `SEO_A
 |---|---|
 | 1.1 | SEO, AEO, GEO and design are all mandatory. `SEO_AEO_GEO.md` and `DESIGN.md` have equal weight. If they clash, find another idea that keeps both; if none exists, ask the owner. |
 | 1.2 | Policy and truth come before any ranking tactic. Never break a Google or Bing policy to gain visibility. |
-| 1.3 | Speed is part of SEO. Choose the option that sends less JavaScript when both options give the same content. |
+| 1.3 | Speed is part of SEO and decides between options. Choose the option that sends less JavaScript when both options give the same content. |
 | 1.4 | Write for people. Use the words they search for, naturally (section B). |
 | 1.5 | The owner's direct instruction decides scope. If it conflicts with a rule here, say so before acting. |
 
@@ -113,6 +119,7 @@ If a Lighthouse score is below 100, explain exactly why: the audit, the cause, w
 | 7.6 | Commit locally with a clear message. Do not push or deploy unless told to. |
 | 7.7 | Report failures plainly, with the output. Never say a check passed if it was not run. |
 | 7.8 | When a source changes, update `SEO_AEO_GEO.md` with the new date in the same commit. |
+| 7.9 | Every project uses Next.js, in the version installed here. Do not replace the framework. |
 
 ## 8. Reports
 
