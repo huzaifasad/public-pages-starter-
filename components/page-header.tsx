@@ -1,4 +1,4 @@
-// STARTER LAYOUT: a plain wireframe, not a design. Redesign it under DESIGN.md, then delete this line.
+// STARTER LAYOUT: unstyled on purpose. Design this project's own layout under DESIGN.md, then delete this line.
 import Link from "next/link";
 import { getPage, getTrail } from "@/lib/pages";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
@@ -12,17 +12,15 @@ export function PageHeader({ path, h1 }: { path: string; h1: string }) {
     <>
       <JsonLd data={breadcrumbJsonLd(path)} />
       {article && <JsonLd data={articleJsonLd(path)} />}
-      <nav aria-label="Breadcrumb" className="pt-10 text-sm text-zinc-700">
-        <ol className="flex flex-wrap gap-2">
+      <nav aria-label="Breadcrumb">
+        <ol>
           {trail.map((page) => (
-            <li key={page.path} className="flex gap-2">
+            <li key={page.path}>
               {page.path === path ? (
                 <span aria-current="page">{page.name}</span>
               ) : (
                 <>
-                  <Link className="underline" href={page.path}>
-                    {page.name}
-                  </Link>
+                  <Link href={page.path}>{page.name}</Link>
                   <span aria-hidden="true">/</span>
                 </>
               )}
@@ -30,21 +28,18 @@ export function PageHeader({ path, h1 }: { path: string; h1: string }) {
           ))}
         </ol>
       </nav>
-      <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-        {h1}
-      </h1>
+      <h1>{h1}</h1>
       {article && (
-        <p className="mt-4 text-sm text-zinc-700">
+        <p>
           By{" "}
           {article.authorUrl ? (
-            <a className="underline" href={article.authorUrl}>
-              {article.author}
-            </a>
+            <a href={article.authorUrl}>{article.author}</a>
           ) : (
             article.author
           )}
-          . Published <time dateTime={article.published}>{article.published}</time>
-          , updated <time dateTime={updated}>{updated}</time>.
+          . Published{" "}
+          <time dateTime={article.published}>{article.published}</time>, updated{" "}
+          <time dateTime={updated}>{updated}</time>.
         </p>
       )}
     </>

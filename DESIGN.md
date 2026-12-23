@@ -21,7 +21,7 @@ The laws for every public page of every project. They say how to think, not what
 | 1.6 | Avoid the default AI look unless the idea truly needs it: a centred headline over a purple gradient, three equal icon cards, glass panels, floating blobs, stock 3D people. | House rule |
 | 1.7 | Give each page one signature element that carries the idea and helps explain the content. Decoration alone does not count. | House rule |
 | 1.8 | Do not repeat one page layout with new words. Each page's structure follows its own question. | House rule |
-| 1.9 | The layout in this repository is a wireframe for testing. Replace it in every project. | House rule |
+| 1.9 | The starter has no design. Every project creates its own layout, tokens and components; only the rules are shared. | House rule |
 
 ## 2. Creative in the idea, familiar in the use
 

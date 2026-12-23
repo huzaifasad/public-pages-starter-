@@ -131,7 +131,7 @@ function checkRealProject() {
   try {
     remotes = execFileSync("git", ["remote", "-v"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
   } catch {} // not a git repository yet
-  if (/\/public-pages-starter(\.git)?\s/.test(remotes))
+  if (/\/public-pages-starter-?(\.git)?\s/.test(remotes))
     fail("git remote", "points at the starter; this project needs its own repository");
 }
 

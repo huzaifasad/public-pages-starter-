@@ -57,12 +57,12 @@ The SEO, AEO, GEO, keyword and speed rules apply in both, even when your prompt 
 ## Start a new project
 
 1. Create a **new repository** for the project. Never build a project inside this one. With the GitHub command line:
-   `gh repo create <project> --private --template <owner>/public-pages-starter --clone`
+   `gh repo create <project> --private --template huzaifasad/public-pages-starter- --clone`
    or press "Use this template" on GitHub. Both need the starter to be marked as a template. If you downloaded a ZIP instead, unpack it into a new folder, run `git init` there and connect it to the new repository. Check with `git remote -v`, then run `npm install` and change `name` in `package.json`.
 2. Fill in `lib/site.ts` with true facts only.
 3. Replace `public/logo.png`, `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png`.
 4. Choose the search phrases in `KEYWORDS.md`, one main phrase per page.
-5. Agree the design in `DESIGN_CONCEPT.md`: three original ideas, the owner picks one, then the tokens. Redesign every file marked STARTER LAYOUT.
+5. Agree the design in `DESIGN_CONCEPT.md`: three original ideas, the owner picks one, then the tokens. The starter has no layout or styling on purpose: design your own in every file marked STARTER LAYOUT.
 6. Update the home entry in `lib/pages.ts` and rewrite `app/page.tsx`. Delete any public key file (`public/<32 characters>.txt`) copied from another project.
 7. Add pages with `npm run new:page` and replace every TODO.
 8. Run `npm run verify`. Once `url` in `lib/site.ts` is real, it fails while any TODO, example value, starter image, starter layout or unfinished design concept is left, or if the project still points at the starter repository.

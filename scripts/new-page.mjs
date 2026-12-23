@@ -58,9 +58,9 @@ const signature = isr
   // Await here, never inside <Suspense>, so crawlers get the full text (rule H3).
   const content = await getContent();`
   : "export default function Page() {";
-const loaded = isr ? `\n      <p className="mt-12 max-w-2xl leading-7">{content.text}</p>` : "";
+const loaded = isr ? `\n      <p>{content.text}</p>` : "";
 
-const component = `// STARTER LAYOUT: a plain wireframe, not a design. Redesign it under DESIGN.md, then delete this line.
+const component = `// STARTER LAYOUT: unstyled on purpose. Design this project's own layout under DESIGN.md, then delete this line.
 ${cacheImport}import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/seo";
 
@@ -70,16 +70,16 @@ export const metadata = pageMetadata(path);
 
 ${loader}${signature}
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-16">
+    <main>
       <PageHeader path={path} h1="TODO heading that contains the phrase naturally" />
-      <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-700">
+      <p>
         TODO Answer the main question directly in two or three sentences.
       </p>
-      <section className="mt-12 max-w-2xl">
-        <h2 className="text-2xl font-bold tracking-tight">
+      <section>
+        <h2>
           TODO a question people really ask
         </h2>
-        <p className="mt-4 leading-7 text-zinc-700">
+        <p>
           TODO A true answer with facts of our own: numbers, screenshots, steps.
         </p>
       </section>${loaded}

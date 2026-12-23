@@ -1,4 +1,4 @@
-// STARTER LAYOUT: a plain wireframe, not a design. Redesign it under DESIGN.md, then delete this line.
+// STARTER LAYOUT: plain on purpose. Design this project's own image under DESIGN.md, then delete this line.
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
@@ -16,12 +16,12 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 90,
-        background: "#0b0b0b",
-        color: "white",
+        background: "white",
+        color: "black",
       }}
     >
       <div style={{ fontSize: 108 }}>{site.name}</div>
-      <div style={{ fontSize: 48, marginTop: 24, color: "#6ee7b7" }}>
+      <div style={{ fontSize: 48, marginTop: 24 }}>
         {site.tagline}
       </div>
     </div>,
