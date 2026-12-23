@@ -4,7 +4,25 @@ A Next.js starter for public websites, with SEO, AEO (direct answers), GEO (AI a
 
 It makes a site easy to find, read and cite. It cannot promise rankings, traffic or mentions by chatbots.
 
-**To brief an AI agent, say: "Read START_HERE.md and every file it lists."**
+## Copy this to your AI agent
+
+First create the project's own repository (see "Start a new project"), open the agent there, fill in the brackets and send:
+
+```text
+Read START_HERE.md and every file it lists, in order and in full.
+SEO, AEO, GEO and design matter most. If anything is unclear, ask me; never guess.
+Project: [name]
+Website: [address, or "none yet"]
+What it does: [one or two sentences]
+For: [customers and country]
+Contact: [email, phone, street address if there is one]
+Tell me if your keyword research is too weak and you need Semrush data from me.
+Then show me the plan and three original design ideas, and wait for my go.
+```
+
+For coder mode, replace the last line with: `You are the coder agent.`
+
+Send it again in every new session.
 
 ## Files that matter
 
@@ -59,7 +77,7 @@ The SEO, AEO, GEO, keyword and speed rules apply in both, even when your prompt 
 1. Create a **new repository** for the project. Never build a project inside this one. With the GitHub command line:
    `gh repo create <project> --private --template huzaifasad/public-pages-starter- --clone`
    or press "Use this template" on GitHub. Both need the starter to be marked as a template. If you downloaded a ZIP instead, unpack it into a new folder, run `git init` there and connect it to the new repository. Check with `git remote -v`, then run `npm install` and change `name` in `package.json`.
-2. Fill in `lib/site.ts` with true facts only.
+2. Fill in `lib/site.ts` with true facts only. No website address yet? Keep `https://www.example.com`: you can plan, design and build, and the check will keep saying the site is not ready to publish. Set the real address before launch.
 3. Replace `public/logo.png`, `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png`.
 4. Choose the search phrases in `KEYWORDS.md`, one main phrase per page.
 5. Agree the design in `DESIGN_CONCEPT.md`: three original ideas, the owner picks one, then the tokens. The starter has no layout or styling on purpose: design your own in every file marked STARTER LAYOUT.

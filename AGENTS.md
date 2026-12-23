@@ -9,9 +9,10 @@ This is the starter for the public pages of every project. SEO, AEO, GEO and ori
 3. Before using any library API, look it up: `node_modules/next/dist/docs/` for Next.js, Context7 for everything else, then a web search for what they do not answer. Never rely on memory.
 4. Brand facts live only in `lib/site.ts`; pages are registered only in `lib/pages.ts`. Create pages with `npm run new:page -- path "search phrase"`.
 5. Map each page to one phrase in `KEYWORDS.md` before writing it.
-6. Never invent facts, numbers, reviews or customers.
-7. If `lib/site.ts` still says `example.com`, ask the owner for the real brand facts and main phrases before writing content, and work in the project's own repository, never in the starter.
-8. Run `npm run verify` before every commit, and `npm run check:lighthouse` for changed pages. Do not push or deploy unless told to.
+6. If anything is unclear, ask the owner; never guess. If keyword research is weak, ask for Semrush data (section 10 of `AGENT_RULES.md`).
+7. Never invent facts, numbers, reviews or customers.
+8. If `lib/site.ts` still says `example.com`, get the real brand facts and main phrases from the owner before writing content (no website address yet is fine), and work in the project's own repository, never in the starter.
+9. Run `npm run verify` before every commit, and `npm run check:lighthouse` for changed pages. Do not push or deploy unless told to.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

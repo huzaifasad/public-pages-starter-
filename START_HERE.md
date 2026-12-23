@@ -1,10 +1,20 @@
 # Start here
 
-Give any AI agent this message at the start of a session:
+The owner sends this message at the start of a session:
 
-> Read START_HERE.md and every file it lists, in order. Then tell me the project, the mode, and the SEO, AEO, GEO and design rules that matter most for it, and wait for my go.
+```text
+Read START_HERE.md and every file it lists, in order and in full.
+SEO, AEO, GEO and design matter most. If anything is unclear, ask me; never guess.
+Project: [name]
+Website: [address, or "none yet"]
+What it does: [one or two sentences]
+For: [customers and country]
+Contact: [email, phone, street address if there is one]
+Tell me if your keyword research is too weak and you need Semrush data from me.
+Then show me the plan and three original design ideas, and wait for my go.
+```
 
-For coder mode, add: "You are the coder agent."
+For coder mode, replace the last line with: `You are the coder agent.`
 
 ## Read in this order
 
@@ -26,6 +36,7 @@ Read all files in full once per session. Later, return to the sections that appl
 
 ## Before you answer
 
-1. If `lib/site.ts` still says `example.com`, this is the empty starter. Ask which project it is for, and make sure the work is in that project's **own repository**, not in the starter (section 9 of `AGENT_RULES.md`).
+1. If `lib/site.ts` still says `example.com`, this is either the empty starter or a project without a website address yet. If the owner has not said which project it is for, ask. Make sure the work is in that project's **own repository**, not in the starter (section 9 of `AGENT_RULES.md`).
 2. Do not claim to have read a file you did not open.
-3. Look up every library in Context7, and everything else on the web, before relying on it.
+3. If something is unclear or missing, ask, as described in section 10 of `AGENT_RULES.md`.
+4. Look up every library in Context7, and everything else on the web, before relying on it.

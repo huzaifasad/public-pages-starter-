@@ -136,3 +136,17 @@ Use tables. Each report includes:
 | 9.3 | Before the first change in a project, run `git remote -v`. If it points at the starter, stop and ask the owner to create or name the project's repository. |
 | 9.4 | Creating a GitHub repository, pushing and deploying each need the owner's word. |
 | 9.5 | If a project teaches us a better general rule, propose it to the owner for the starter. Do not copy project content back. |
+
+## 10. Ask the owner
+
+A short question is better than a wrong guess.
+
+| # | Rule |
+|---|---|
+| 10.1 | Ask when an answer would change the work and cannot be found in the files or by research: brand facts, customers, country, language, prices, proof, the main phrase, the design idea. |
+| 10.2 | Research first, then ask everything open in one message. Say what you found, what you recommend and why. Do not ask what the files or a search can answer. |
+| 10.3 | A project may have no website, address or phone yet. That is fine. Leave the optional facts out, keep `https://www.example.com` in `lib/site.ts`, and never invent a domain or address. Remind the owner that the real domain is needed before launch. |
+| 10.4 | After keyword research, state how strong the evidence is: strong, enough or weak, and why. |
+| 10.5 | If it is weak, ask the owner for data from Semrush or a similar tool. Say exactly which report, phrases and country you need, and which decision it will settle. |
+| 10.6 | Do not ask for tool data when it would not change the decision, such as for a brand name page, a contact page or a phrase the owner has already chosen. Say that it is not needed. |
+| 10.7 | While waiting, continue only with work that the answer cannot change. In coder mode, wait. |

@@ -14,7 +14,19 @@ Do these for every new page and record the evidence below. An AI agent does step
 | 4 | Ask the assistants in the AI answer log the same question; note the sites they cite | Which sources AI answers use | Answers vary |
 | 5 | Compare candidates in Google Trends | Relative interest, season and region | Scale of 0 to 100, not a number of searches; noisy for rare phrases |
 | 6 | Get volume from Google Ads Keyword Planner | Estimated searches | Needs a Google Ads account with billing details |
-| 7 | After launch, use Search Console queries and Bing's grounding queries | What really brings people and AI citations | Needs traffic first |
+| 7 | If steps 1 to 6 leave a real doubt, ask the owner for a Semrush export (or a similar tool) | Estimated volume, difficulty, related phrases, competitors' phrases | Estimates, not facts. Name the tool, country and date (B7) |
+| 8 | After launch, use Search Console queries and Bing's grounding queries | What really brings people and AI citations | Needs traffic first |
+
+Ask for step 7 when:
+
+| Ask | Do not ask |
+|---|---|
+| Two or more good phrases compete for the same page and nothing shows which one people use | One phrase is clearly the customers' own wording |
+| A new market, country or language where searches show little | A brand, contact or legal page |
+| Many pages are planned and need an order | The owner has already chosen the phrase |
+| Competitors rank for topics we may have missed | The data would not change the decision |
+
+Say exactly what to export, for example: "Semrush, Keyword Overview, Bulk Analysis, [country] database, these 5 phrases, as CSV".
 
 Then decide:
 
