@@ -55,13 +55,15 @@ export const homeJsonLd = {
       logo: absoluteUrl(site.logo),
       description: site.description,
       email: site.email,
-      telephone: site.phone,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: site.area,
-        addressLocality: site.city,
-        addressCountry: site.countryCode,
-      },
+      ...(site.phone && { telephone: site.phone }),
+      ...(site.address && {
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.address.street,
+          addressLocality: site.address.city,
+          addressCountry: site.address.countryCode,
+        },
+      }),
       ...(site.sameAs.length > 0 && { sameAs: site.sameAs }),
     },
     {

@@ -22,13 +22,14 @@ const agents = [
   "PerplexityBot/1.0",
 ];
 
-// Values of the original starter. They must not survive in another brand's project.
-const starterText = ["skoolora", "9602985"];
+// example.com means the template is not filled in yet: TODO text and starter images are allowed.
+const isTemplate = new URL(site.url).hostname.endsWith("example.com");
+const starterText = ["your brand", "example.com"];
 const starterFiles = {
-  "app/favicon.ico": "e2acc9c9f35d3ee0bac8448307efa784aa00add0535cc62a42caffc23969f291",
-  "app/icon.png": "2a94d64da6a8d14599582d92cfe2b8bd8caa1ddc68a1e8810a4e8c6edffba6fe",
-  "app/apple-icon.png": "25be9c6dd917719fda08caa8fb61cf8456d2f29af829a08c91e4ff6b34287464",
-  "public/logo.png": "2ed47853e192f4d65c7c7938e31e1de6ad438e0d98834283e14a7f2cc32379c5",
+  "app/favicon.ico": "0e6ede99fd9be8bce4fd7747b00fe3a47830518f6f4e42f52feb7f043d9e5263",
+  "app/icon.png": "b39ba165c53c05e85a0a66813879c44c5c656acf9dcc614132ccc8cbe95ecbad",
+  "app/apple-icon.png": "23dab7166f42784b27593daa3131cac3751662d809d813fd92cb435e9619b612",
+  "public/logo.png": "b39ba165c53c05e85a0a66813879c44c5c656acf9dcc614132ccc8cbe95ecbad",
 };
 
 // "place: problem" -> crawler names that saw it
@@ -130,7 +131,7 @@ async function checkPage(page, agent) {
     fail(where, "page is noindex");
   if (tagWith(head, "meta", "name", "keywords").length) fail(where, "keywords meta tag (rule B4)");
   if (!new RegExp(`<html[^>]*\\slang="${site.lang}"`).test(html)) fail(where, "wrong html lang");
-  if (/\bTODO\b/.test(head + visible)) fail(where, "TODO text is still on the page");
+  if (!isTemplate && /\bTODO\b/.test(html)) fail(where, "TODO text is still on the page");
   for (const img of visible.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) fail(where, `image without alt: ${img.slice(0, 80)}`);
 
@@ -235,8 +236,10 @@ try {
     }),
   );
 
-  // Starter values left in another brand's project
-  if (site.name !== "Skoolora") {
+  // Starter values left in a real project
+  if (isTemplate) {
+    if (liveBase) fail("lib/site.ts", "still has the example.com address");
+  } else {
     for (const [path, html] of htmlByPath)
       for (const text of starterText)
         if (html.toLowerCase().includes(text)) fail(path, `still contains "${text}"`);
@@ -245,7 +248,7 @@ try {
         existsSync(file) &&
         createHash("sha256").update(readFileSync(file)).digest("hex") === hash
       )
-        fail(file, "is still the Skoolora image");
+        fail(file, "is still the starter image");
   }
 
   // Deployed site only: the other host must redirect permanently
@@ -271,6 +274,7 @@ try {
     process.exitCode = 1;
   } else {
     console.log(`SEO check passed: ${pages.length} page(s), ${agents.length} crawler names, ${base}`);
+    if (isTemplate) console.log("TEMPLATE ONLY, not ready to publish: fill in lib/site.ts and replace every TODO.");
   }
 } finally {
   server?.kill();

@@ -19,10 +19,10 @@ export const pages: Page[] = [
   {
     path: "/",
     name: "Home",
-    phrase: "school management software",
-    title: "School Management Software in Pakistan",
+    phrase: "main search phrase",
+    title: "TODO Main Search Phrase",
     description:
-      "Skoolora is a school management system for schools in Pakistan. Manage student records, attendance, exams, timetables, fees, admissions and parent messages in one place.",
+      "TODO one or two true sentences that make this page worth opening.",
     updated: "2026-12-23",
   },
   // new-page: entries are added above this line

@@ -15,14 +15,12 @@ type Site = {
   /** File in public/. */
   logo: string;
   email: string;
-  phone: string;
-  phoneHref: string;
-  whatsapp: string;
-  area: string;
-  city: string;
-  country: string;
-  /** Two-letter ISO country code. */
-  countryCode: string;
+  /** Optional, in international form: "+00 000 0000000". */
+  phone?: string;
+  /** Optional: "https://wa.me/<number>". */
+  whatsapp?: string;
+  /** Optional. Only a real address. countryCode is the two-letter ISO code. */
+  address?: { street: string; city: string; country: string; countryCode: string };
   /** Official profiles you own (LinkedIn, Facebook, YouTube and so on). They help engines tell you apart from similar names. */
   sameAs: string[];
   /** Tokens from Google Search Console and Bing Webmaster Tools. */
@@ -30,22 +28,15 @@ type Site = {
 };
 
 export const site: Site = {
-  name: "Skoolora",
-  url: "https://www.skoolora.com",
-  tagline: "School management software for schools in Pakistan",
-  description:
-    "Skoolora is a school management system for schools in Pakistan. Manage student records, attendance, exams, timetables, fees, admissions and parent messages in one place.",
+  // The check treats example.com as "template not filled in yet".
+  name: "Your Brand",
+  url: "https://www.example.com",
+  tagline: "TODO what it is, for whom and where",
+  description: "TODO one or two true sentences: what it is, who it is for and where.",
   lang: "en",
   locale: "en_US",
   logo: "/logo.png",
-  email: "info@skoolora.com",
-  phone: "+92 310 9602985",
-  phoneHref: "tel:+923109602985",
-  whatsapp: "https://wa.me/923109602985",
-  area: "Blue Area",
-  city: "Islamabad",
-  country: "Pakistan",
-  countryCode: "PK",
+  email: "hello@example.com",
   sameAs: [],
   verification: { google: "", bing: "" },
 };

@@ -1,6 +1,6 @@
 # Public pages starter
 
-A Next.js starter for public websites, with SEO, AEO (direct answers) and GEO (AI answers) built in. It is currently filled in for Skoolora.
+A Next.js starter for public websites, with SEO, AEO (direct answers) and GEO (AI answers) built in. The rules are the same for every brand; only the content changes.
 
 It makes a site easy to find, read and cite. It cannot promise rankings, traffic or mentions by chatbots.
 
@@ -12,6 +12,7 @@ It makes a site easy to find, read and cite. It cannot promise rankings, traffic
 | `AGENT_RULES.md` | How to work: priorities, truth, rendering, checks |
 | `SEO_AEO_GEO.md` | The sourced rulebook and the list of search and AI bots |
 | `KEYWORDS.md` | Which search phrase belongs to which page, and the AI answer log |
+| `.github/workflows/verify.yml` | Runs `npm run verify` on GitHub for every push and pull request |
 | `.mcp.json` | Connects Context7 (current library docs) in Claude Code. No key needed |
 | `lib/site.ts` | Brand facts, used in text, metadata and structured data |
 | `lib/pages.ts` | List of all public pages and the main menu |
@@ -31,13 +32,13 @@ Write page paths without a leading slash. Node.js 22.18 or later is required.
 
 ## Start a new project
 
-1. Copy this repository and run `npm install`. Change `name` in `package.json`.
+1. Create a repository from this one (on GitHub, "Use this template" if it is marked as a template) and run `npm install`. Change `name` in `package.json`.
 2. Fill in `lib/site.ts` with true facts only.
 3. Replace `public/logo.png`, `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png`.
 4. Choose the search phrases in `KEYWORDS.md`, one main phrase per page.
 5. Update the home entry in `lib/pages.ts` and rewrite `app/page.tsx`. Delete any public key file (`public/<32 characters>.txt`) copied from another project.
 6. Add pages with `npm run new:page` and replace every TODO.
-7. Run `npm run verify`. It fails if Skoolora's name, phone number or images are still there.
+7. Run `npm run verify`. Once `url` in `lib/site.ts` is real, it fails while any TODO, example value or starter image is left.
 
 ## When the site goes live
 

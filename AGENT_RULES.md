@@ -1,5 +1,7 @@
 # Agent rules
 
+**These rules are mandatory for every project built from this repository, whatever the brand.** Only the content changes from project to project. A rule can be skipped only when the owner says so for that project; record it in the report.
+
 Standing rules for anyone, human or AI, who works on this project. Read this file before every task, with the sections of `SEO_AEO_GEO.md` that apply. Rule IDs such as H3 refer to `SEO_AEO_GEO.md`.
 
 ## 1. Priorities

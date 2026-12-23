@@ -17,7 +17,7 @@ The main phrase must match `phrase` in `lib/pages.ts`.
 
 | Page | Main phrase | Close variants | What the searcher wants | Our own proof | Volume (tool, country, date) | Status |
 |---|---|---|---|---|---|---|
-| `/` | school management software | school management system; school software in Pakistan | Find and compare a system for a school | Needed: real screenshots and prices | Not measured | Written; phrase awaits owner's approval |
+| `/` | main search phrase (example) | | | | Not measured | To choose |
 
 ## AI answer log
 
@@ -30,9 +30,10 @@ Questions to ask:
 
 | Type | Question |
 |---|---|
-| Category | What is the best school management software in Pakistan? |
-| Problem | How can a school in Pakistan collect and track fees online? |
-| Brand | What is Skoolora and who is it for? |
-| Confusion | Is skoolora.com the same company as skoolora.in? |
+| Category | What is the best [product type] in [country]? |
+| Problem | How can [customer] solve [problem]? |
+| Comparison | What are the alternatives to [competitor]? |
+| Brand | What is [brand] and who is it for? |
+| Confusion | Is [brand] the same company as [similar name]? |
 
 If an answer is wrong or leaves us out, look at the pages it cites. Fix our own page first, then ask independent sites to correct real errors.

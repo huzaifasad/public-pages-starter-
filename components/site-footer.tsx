@@ -19,7 +19,9 @@ export function SiteFooter() {
           </nav>
         )}
         <p>
-          {site.name} is based in {site.city}, {site.country}. Official website:{" "}
+          {site.name}
+          {site.address && ` is based in ${site.address.city}, ${site.address.country}`}.
+          Official website:{" "}
           {new URL(site.url).host}
         </p>
       </div>

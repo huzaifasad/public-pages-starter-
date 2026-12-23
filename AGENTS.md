@@ -1,6 +1,6 @@
 # Read this before every task
 
-This is a starter for public websites. SEO, AEO and GEO come first.
+This is the starter for the public pages of every project. SEO, AEO and GEO come first, and the rules are mandatory whatever the brand.
 
 1. Read `AGENT_RULES.md` in full. It is mandatory.
 2. Read the sections of `SEO_AEO_GEO.md` that apply to the task, and always "Never do".
@@ -8,7 +8,8 @@ This is a starter for public websites. SEO, AEO and GEO come first.
 4. Brand facts live only in `lib/site.ts`; pages are registered only in `lib/pages.ts`. Create pages with `npm run new:page -- path "search phrase"`.
 5. Map each page to one phrase in `KEYWORDS.md` before writing it.
 6. Never invent facts, numbers, reviews or customers.
-7. Run `npm run verify` before every commit. Do not push or deploy unless told to.
+7. If `lib/site.ts` still says `example.com`, ask the owner for the real brand facts and main phrases before writing content.
+8. Run `npm run verify` before every commit. Do not push or deploy unless told to.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
