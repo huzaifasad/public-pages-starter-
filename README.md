@@ -1,22 +1,41 @@
-# Next.js SEO starter template with AEO and GEO
+# AI website builder rules for SEO, AEO and GEO
 
-A free Next.js 16 starter for public websites: landing pages, company sites, product pages and blogs. SEO, AEO (direct answers) and GEO (AI search such as ChatGPT, Claude, Perplexity and Google AI Overviews) are built in and checked by a script. It comes with rules for AI coding agents such as Claude Code.
+**Turn your AI coding agent into a careful website team.** This is a ready-made rule system and starter project. Your agent researches, plans, designs and builds a public website one approved step at a time, and scripts check its work.
+
+AI agents build websites fast, but they often guess facts, copy the same look, skip SEO and build everything at once. This repository gives them rules against that, plus checks that catch many of the mistakes.
+
+- **SEO:** be found in Google and Bing.
+- **AEO** (answer engine optimization): be used as the direct answer.
+- **GEO** (generative engine optimization): be used and cited by ChatGPT, Claude, Perplexity, Copilot and Google AI Overviews.
 
 It makes a site easy to find, read and cite. It cannot promise rankings, traffic or mentions by chatbots.
 
-## What you get
+## What your AI agent does differently
 
-| Feature | What it does |
+| Usual problem | What happens here |
 |---|---|
-| Metadata from one place | Title, description, canonical, social image, sitemap and breadcrumbs come from `lib/pages.ts` and `lib/site.ts` |
-| Structured data | JSON-LD is printed in the first HTML from the same facts readers see |
-| Crawler check | `npm run verify` fetches every page under 11 browser and crawler names, without JavaScript |
-| Lighthouse check | Median of 3 runs on mobile and desktop |
-| Sourced rulebook | 164 SEO, AEO and GEO rules, with sources and the date they were checked, in `SEO_AEO_GEO.md` |
-| AI agent rules | `AGENTS.md` and `START_HERE.md` make an agent work one approved step at a time |
-| No design | No theme on purpose: each project creates its own |
+| Builds the whole site from one prompt | Works one step at a time and waits for your yes. The page command refuses to run until the earlier steps are approved |
+| Invents reviews, numbers and customers | Told never to invent facts, to record its sources, and to ask you when something is missing |
+| Relies on old training data | Told to read the installed docs and Context7 before using a library |
+| Makes the same generic AI design | Must bring three original ideas from your brand's own world. You choose one before any styling |
+| Treats SEO as an afterthought | Researches the search phrase first, and gives each page one main phrase |
+| Hides content from AI crawlers | Every page is fetched without JavaScript under 11 browser and crawler names, including those of Google, Bing, ChatGPT, Claude and Perplexity |
+| Says "done" without checking | `npm run verify` tests the real build, and GitHub runs it again on every push |
 
-Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.
+## What is inside
+
+| Part | What it gives the agent |
+|---|---|
+| Instructions | `AGENTS.md`, `CLAUDE.md` and `START_HERE.md`: what to read, in which order, and when to stop |
+| Search and AI rulebook | 164 SEO, AEO and GEO rules with sources and check dates, and a list of 28 search and AI bots |
+| Design laws | Originality, how people see and decide, usability, honest persuasion, trust and accessibility |
+| Keyword and AI answer research | Steps for finding phrases, and a log of what AI assistants say about you |
+| Approval tracker | `PROGRESS.md` shows where the project is and what you approved |
+| Two working modes | The agent proposes each step, or you direct it as a coder agent |
+| Automatic checks | Metadata, headings, links, structured data, sitemap, robots.txt, 404s, and Lighthouse on mobile and desktop |
+| Website base | Next.js 16, React 19, TypeScript and Tailwind CSS 4, with metadata, JSON-LD and sitemap ready. No theme, on purpose |
+
+It is set up for Claude Code. Other agents can use it too: the rules are plain Markdown, so tell your agent to read `START_HERE.md`.
 
 ## Quick start
 
@@ -35,7 +54,7 @@ cd my-site
 npm run dev
 ```
 
-3. Put your brand facts in `lib/site.ts`, then follow "Start a new project" below.
+3. Open your AI agent in that folder and send it the message below. "Start a new project" lists every step.
 
 Node.js 22.19 or later is required.
 
