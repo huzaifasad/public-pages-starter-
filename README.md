@@ -1,8 +1,43 @@
-# Public pages starter
+# Next.js SEO starter template with AEO and GEO
 
-A Next.js starter for public websites, with SEO, AEO (direct answers), GEO (AI answers) and design laws built in. The rules are the same for every brand; only the content changes.
+A free Next.js 16 starter for public websites: landing pages, company sites, product pages and blogs. SEO, AEO (direct answers) and GEO (AI search such as ChatGPT, Claude, Perplexity and Google AI Overviews) are built in and checked by a script. It comes with rules for AI coding agents such as Claude Code.
 
 It makes a site easy to find, read and cite. It cannot promise rankings, traffic or mentions by chatbots.
+
+## What you get
+
+| Feature | What it does |
+|---|---|
+| Metadata from one place | Title, description, canonical, social image, sitemap and breadcrumbs come from `lib/pages.ts` and `lib/site.ts` |
+| Structured data | JSON-LD is printed in the first HTML from the same facts readers see |
+| Crawler check | `npm run verify` fetches every page under 11 browser and crawler names, without JavaScript |
+| Lighthouse check | Median of 3 runs on mobile and desktop |
+| Sourced rulebook | 164 SEO, AEO and GEO rules, with sources and the date they were checked, in `SEO_AEO_GEO.md` |
+| AI agent rules | `AGENTS.md` and `START_HERE.md` make an agent work one approved step at a time |
+| No design | No theme on purpose: each project creates its own |
+
+Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.
+
+## Quick start
+
+1. Create your project:
+
+```bash
+npx create-next-app@latest --example "https://github.com/huzaifasad/public-pages-starter-" my-site
+```
+
+   Or press **Use this template** at the top of the [GitHub page](https://github.com/huzaifasad/public-pages-starter-), clone your new repository and run `npm install` in it.
+
+2. Start it:
+
+```bash
+cd my-site
+npm run dev
+```
+
+3. Put your brand facts in `lib/site.ts`, then follow "Start a new project" below.
+
+Node.js 22.19 or later is required.
 
 ## Copy this to your AI agent
 
